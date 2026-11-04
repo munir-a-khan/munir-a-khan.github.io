@@ -18,3 +18,30 @@ The `amiga-600.webp`, `amiga-1200.webp`, and `amiga-1800.webp` previews are dete
 ## SULI research poster
 
 The user supplied and authorized public portfolio use of `SULI_poster_draft.pdf`. The public `assets/nrel-suli-poster.pdf` preserves its one-page content and graphics; institutional PDF metadata identifiers are omitted. The uploaded original is preserved privately unchanged. Preview WebP files are deterministic resized renders of that page. Poster credit: Munir Khan with Arsalane Walid and Selensky, Matt, as printed. The draft compares native and containerized scientific workloads on Kestrel; observations depend on tested configurations and do not establish a causal speedup, statistical significance, peer review, or completed GPU benchmarking. The general-audience abstract is private context and is not published.
+
+
+## Expanded NREL research case study (November 2026)
+
+At the user's request, the NREL section includes ten original graph images from their `SULI_REPORT.pdf`, dated December 19, 2025. The complete report is not republished. The figure files preserve the original embedded image content. Their 600 px and up-to-1200 px WebP previews are deterministic Pillow Lanczos resizes at quality 90; no data, axes, legends, or plotted points are recreated.
+
+| Asset stem (`assets/nrel-…`) | Source figure | Report page | Context |
+| --- | --- | --- | --- |
+| cpu-single-node | 3 | 17 (caption 18) | Kestrel CPU MPI single-node scaling baseline, 1–104 cores; not a native/container comparison. |
+| cpu-multi-node | 4 | 19 (caption 20) | Kestrel CPU MPI multi-node scaling baseline, 1–208 cores. |
+| latency-single-node | 5 | 21 | OSU latency; 2 cores above, 104 below according to the source caption. |
+| bandwidth-single-node | 6 | 22 | OSU bandwidth; 2 cores above, 104 below according to the source caption. |
+| allreduce-single-node | 7 | 23 | OSU Allreduce. The curves cross; no uniform winner is claimed. |
+| allgather-single-node | 8 | 24 | OSU Allgather; 2 cores above, 104 below according to the source caption. |
+| latency-multi-node | 9 | 25 | OSU latency; Apptainer, bare metal, selected comparison panels. |
+| bandwidth-multi-node | 10 | 26 | OSU bandwidth; Apptainer, bare metal, selected comparison panels. |
+| allgather-multi-node | 12 | 28 | OSU Allgather; Apptainer, bare metal, selected comparison panels. |
+| pelec-strong-scaling | 13 | 33 | PeleC runtime, 26–208 cores. The two panels repeat curves and highlight different endpoints. |
+
+### Test scope and interpretation
+
+- Selection focuses on Kestrel CPU scaling baselines, clearly identified OSU measurements, and PeleC runtime. Figures are attributed individually by original number and page.
+- Native multi-node OSU runs use `srun`; container runs use `mpirun`. Container, MPI library, and launcher effects are therefore not isolated. No universal or causal container speedup, confidence intervals, statistical significance, or production result is asserted.
+- GPU benchmarking remains future work. The displayed graph evidence is CPU-based.
+- Original plots are shown with descriptive captions, without recreating data or adding measurements, error bars, or speedup percentages.
+
+The original poster and collaborator credits above remain unchanged.
