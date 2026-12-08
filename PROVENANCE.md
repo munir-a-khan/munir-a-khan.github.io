@@ -45,3 +45,9 @@ At the user's request, the NREL section includes ten original graph images from 
 - Original plots are shown with descriptive captions, without recreating data or adding measurements, error bars, or speedup percentages.
 
 The original poster and collaborator credits above remain unchanged.
+
+## Current projects (December 2026)
+
+The Rental Yield Scanner cover comes from the project's [original GPU artwork](https://github.com/munir-a-khan/rental-yield-scanner/blob/beedd1f283a56f50ef81850e810617af2ca75011/docs/media/rys-cover.png). The [project documentation](https://github.com/munir-a-khan/rental-yield-scanner/tree/beedd1f283a56f50ef81850e810617af2ca75011) describes coin coverage, local interfaces, and the synthetic offers used in the dashboard walkthrough.
+
+The Nightreign in Bloodborne progress summary draws on the NR Chalices v0.3.0-alpha.7 build notes and the project's copied-save combat trials.

@@ -3,18 +3,55 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Munir Khan — Software & systems</title>
-<meta name="description" content="Munir Khan's selected work in backend software, desktop applications, agricultural robotics and high-performance computing.">
+<meta name="description" content="Software engineer Munir Khan’s portfolio, including a GPU rental scanner, a Nightreign combat port, agricultural robotics, and HPC research at NREL.">
 <meta name="theme-color" content="#eef2f6">
-<link rel="stylesheet" href="style.css?v=nrel-20261104"><link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=projects-20261207"><link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="nav wrap"><a class="identity" href="#" aria-label="Munir Khan, home">MK<span>Munir Khan</span></a><nav aria-label="Main navigation"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav></header>
+<header class="nav wrap"><a class="identity" href="#" aria-label="Munir Khan, home">MK<span>Munir Khan</span></a><nav aria-label="Main navigation"><a href="#current">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav></header>
 <main id="main">
-<section class="hero wrap" aria-labelledby="intro">
-<div class="hero-top"><p>Software engineer<br>UC Merced graduate<br>B.S. Computer Science & Engineering</p><p class="availability">Open to engineering opportunities</p></div>
-<h1 id="intro">Munir Khan<span class="period">.</span></h1>
-<div class="hero-bottom"><h2>From live data<br>to usable software.</h2><div><p>I build backend services, desktop tools, and interfaces for systems that reach beyond the browser.</p><p>My work connects camera feeds, APIs, local applications, and multi-node computing.</p><a class="button" href="#work">Explore selected work <span aria-hidden="true">↓</span></a></div></div>
+<section class="intro wrap" aria-labelledby="intro">
+  <div>
+    <p class="folio-label">Software engineer</p>
+    <h1 id="intro">Munir Khan<span class="period">.</span></h1>
+    <p class="degree">B.S. in Computer Science &amp; Engineering · UC Merced</p>
+  </div>
+  <div class="intro-copy">
+    <p>I build tools for measuring how systems behave, from GPU rental markets to scientific workloads on NREL’s Kestrel supercomputer.</p>
+    <a class="text-link" href="#contact">Open to backend, full-stack, and systems roles <span aria-hidden="true">↓</span></a>
+  </div>
+</section>
+<section class="current wrap" id="current" aria-labelledby="current-title">
+  <div class="section-head">
+    <h2 id="current-title">Current projects</h2>
+    <p>Progress as of <time datetime="2026-12">December 2026</time></p>
+  </div>
+  <div class="current-grid">
+    <article class="scanner-card" aria-labelledby="scanner-title">
+      <img src="assets/rental-yield-scanner.png" width="1160" height="518" alt="A silver dual-fan GPU from the Rental Yield Scanner project artwork">
+      <div class="scanner-copy">
+        <p class="folio-label">Python / C / Docker</p>
+        <h3 id="scanner-title">Rental Yield Scanner</h3>
+        <p>I built a local scanner to answer two questions about renting a GPU for mining. Could its output cover the rental cost at current bids? How long does that estimate hold?</p>
+        <p>It now compares five coins and tracks how long each offer shows a positive margin. A CLI, a local HTTP API, and two C libraries give other tools access to the data and pricing calculations.</p>
+        <div class="project-links">
+          <a class="text-link" href="https://github.com/munir-a-khan/rental-yield-scanner">View source <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="https://github.com/munir-a-khan/rental-yield-scanner/blob/main/docs/media/walkthrough.gif">Sample dashboard <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </article>
+    <article class="mod-card" aria-labelledby="mod-title">
+      <p class="folio-label">NR Chalices / Alpha 7</p>
+      <h3 id="mod-title">Nightreign in Bloodborne</h3>
+      <p>I’m bringing characters and combat from <em>Elden Ring Nightreign</em> into single-player <em>Bloodborne</em>. The challenge is getting an attack’s animation, collision, and damage to line up in a different game.</p>
+      <dl class="mod-progress">
+        <div><dt>Playable in Alpha 7</dt><dd>Wylder, Guardian, and Revenant can land quick and charged heavy attacks. I checked each against the same enemy on copied saves.</dd></div>
+        <div><dt>Boss encounter</dt><dd>Fulghor’s original music now changes as he transforms. Lock-on sprinting lets the player steer around him during the fight.</dd></div>
+        <div><dt>Still in development</dt><dd>All ten character models load in the starting clinic. I’m working through targeting, attack behavior, and effects for the remaining characters.</dd></div>
+      </dl>
+    </article>
+  </div>
 </section>
 <section class="work wrap" id="work" aria-labelledby="work-title">
 <div class="section-head"><h2 id="work-title">Selected work</h2><p>Robotics, desktop software, and planning tools</p></div>
