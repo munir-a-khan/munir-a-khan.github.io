@@ -51,3 +51,5 @@ The original poster and collaborator credits above remain unchanged.
 The Rental Yield Scanner cover comes from the project's [original GPU artwork](https://github.com/munir-a-khan/rental-yield-scanner/blob/beedd1f283a56f50ef81850e810617af2ca75011/docs/media/rys-cover.png). The [project documentation](https://github.com/munir-a-khan/rental-yield-scanner/tree/beedd1f283a56f50ef81850e810617af2ca75011) describes coin coverage, local interfaces, and the synthetic offers used in the dashboard walkthrough.
 
 The Nightreign in Bloodborne progress summary draws on the NR Chalices v0.3.0-alpha.7 build notes and the project's copied-save combat trials.
+
+The Work section displays the [scanner dashboard screenshot](https://github.com/munir-a-khan/rental-yield-scanner/blob/beedd1f283a56f50ef81850e810617af2ca75011/docs/media/dashboard.png) with synthetic offers. The NR Chalices gameplay still comes from the project's gallery (`docs/gallery/fulghor-day3-sky-rider.webp` at revision `256a23e`). It shows Fulghor's Day 3 arena in Bloodborne. Both previews open the original image at full resolution.

@@ -47,9 +47,10 @@ h2,h3{ text-wrap:balance }p,dd{ text-wrap:pretty }a{touch-action:manipulation}.b
 }
 .intro-copy a { color: var(--blue); }
 .current { padding-bottom: clamp(40px, 5vw, 72px); }
+.project-index { display: none; }
 .current-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(18px, 2.2vw, 32px);
 }
 .scanner-card, .mod-card {
@@ -60,7 +61,20 @@ h2,h3{ text-wrap:balance }p,dd{ text-wrap:pretty }a{touch-action:manipulation}.b
   background: var(--white);
   border: 1px solid var(--rule);
 }
-.scanner-copy, .mod-card { padding: clamp(22px, 2.8vw, 42px); }
+.card-heading, .project-shot, .scanner-copy, .mod-copy {
+  padding-inline: clamp(20px, 2.1vw, 32px);
+}
+.card-heading { padding-top: clamp(22px, 2.4vw, 36px); }
+.project-shot { margin: 0; }
+.project-shot a { display: block; }
+.project-shot img {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 4px;
+}
+.project-shot figcaption { margin-top: 8px; font-size: 13px; }
+.scanner-copy, .mod-copy { padding-block: 22px 30px; }
 .current-grid h3 {
   font-size: clamp(31px, 3.1vw, 46px);
   margin-bottom: 16px;
@@ -76,7 +90,8 @@ h2,h3{ text-wrap:balance }p,dd{ text-wrap:pretty }a{touch-action:manipulation}.b
   color: var(--white);
 }
 .mod-card .folio-label { color: #adcbff; }
-.mod-card > p:not(.folio-label), .mod-progress dd { color: #d1dce6; }
+.mod-copy > p, .mod-card figcaption, .mod-progress dd { color: #d1dce6; }
+.mod-card a:focus-visible { outline-color: #adcbff; }
 .mod-progress { margin: 26px 0 0; }
 .mod-progress div { border-top: 1px solid #485c6c; padding-top: 14px; }
 .mod-progress div + div { margin-top: 16px; }
@@ -88,4 +103,12 @@ h2,h3{ text-wrap:balance }p,dd{ text-wrap:pretty }a{touch-action:manipulation}.b
   .intro-copy { max-width: 38rem; }
   .degree { margin-top: 12px; }
   .current .section-head { gap: 4px; }
+  .project-index {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+    margin: -12px 0 18px;
+    font-size: 14px;
+  }
+  .project-index a { color: var(--blue); text-decoration: underline; }
 }
