@@ -53,3 +53,12 @@ The Rental Yield Scanner cover comes from the project's [original GPU artwork](h
 The Nightreign in Bloodborne progress summary draws on the NR Chalices v0.3.0-alpha.7 build notes and the project's copied-save combat trials.
 
 The Work section displays the [scanner dashboard screenshot](https://github.com/munir-a-khan/rental-yield-scanner/blob/beedd1f283a56f50ef81850e810617af2ca75011/docs/media/dashboard.png) with synthetic offers. The NR Chalices gameplay still comes from the project's gallery (`docs/gallery/fulghor-day3-sky-rider.webp` at revision `256a23e`). It shows Fulghor's Day 3 arena in Bloodborne. Both previews open the original image at full resolution.
+
+## December portfolio refresh
+
+- The new SkyFlip Wallet, Flipper, Bazaar, Auctions and phone images are Chromium captures of the Rust service’s embedded interface with offline synthetic data. The older Craft & Forge screen comes from the fixture credited above. The examples do not show a real account or measured profit. No account connection or private repository is needed to browse them.
+- The [Rental Yield Scanner walkthrough](https://github.com/munir-a-khan/rental-yield-scanner/blob/beedd1f283a56f50ef81850e810617af2ca75011/docs/media/walkthrough.gif) is delivered as an 8.6-second silent H.264 MP4. It retains the three synthetic screens and timing, with one row of padding for encoding. The page includes a text description.
+- The [DocShots paste queue](https://github.com/munir-a-khan/docshots/blob/97e963b57576dc6dc5fd7bab30ac4313ed9d8c85/docs/screenshots/paste-queue.png) and [job report](https://github.com/munir-a-khan/docshots/blob/97e963b57576dc6dc5fd7bab30ac4313ed9d8c85/docs/screenshots/job-report.png) are original project screenshots.
+- [Reliable Job Runner](https://github.com/munir-a-khan/reliable-job-runner/blob/750c3be7aa9b52e3060225fc0e3f1031721efc55/docs/dashboard.png) shows synthetic jobs. [AION 2 Progress](https://github.com/munir-a-khan/aion-progress/blob/64439bfebdd5833c6d7c3b2b33a18b3e068a81b1/docs/banner.svg) uses the original illustrated project banner.
+- The [Relics gem tier diagram](https://github.com/munir-a-khan/nr-chalices-relics/blob/f2af75152d9c71f218cdfb47ec89c28a278f7fd2/docs/gem-tiers.svg) accompanies the standalone preview. The existing gameplay still shows the separate NR Chalices port.
+- The introductory wireframe is a decorative mathematical surface made for this site. It carries no experimental measurements.

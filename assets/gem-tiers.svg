@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 380" width="1000" height="380" role="img"><title>Primary attack bonus on a fresh gem, by recipe and depth</title>
+<rect width="1000" height="380" fill="#131b24" rx="16"/>
+<g font-family="Segoe UI,Arial,sans-serif">
+<text x="36" y="48" fill="#f3efe6" font-size="27" font-weight="600">Primary attack bonus</text>
+<rect x="655" y="31" rx="4" width="14" height="14" fill="#8fd8cf"/>
+<text x="679" y="45" fill="#8fd8cf" font-size="18" font-weight="600">Night  /  6</text>
+<rect x="815" y="31" rx="4" width="14" height="14" fill="#edbd76"/>
+<text x="839" y="45" fill="#edbd76" font-size="18" font-weight="600">Deep  /  7</text>
+<text x="36" y="100" fill="#f3efe6" font-size="19" font-weight="400">Physical</text>
+<rect x="245" y="82" rx="4.0" width="600" height="8" fill="#273542"/>
+<rect x="245" y="82" rx="4.0" width="240" height="8" fill="#8fd8cf"/>
+<text x="860" y="100" fill="#8fd8cf" font-size="17" font-weight="600">+24%</text>
+<rect x="245" y="96" rx="4.0" width="600" height="8" fill="#273542"/>
+<rect x="245" y="96" rx="4.0" width="360" height="8" fill="#edbd76"/>
+<text x="922" y="100" fill="#edbd76" font-size="17" font-weight="600">+36%</text>
+<text x="36" y="146" fill="#f3efe6" font-size="19" font-weight="400">Fire</text>
+<rect x="245" y="128" rx="4.0" width="600" height="8" fill="#273542"/>
+<rect x="245" y="128" rx="4.0" width="250" height="8" fill="#8fd8cf"/>
+<text x="860" y="146" fill="#8fd8cf" font-size="17" font-weight="600">+25%</text>
+<rect x="245" y="142" rx="4.0" width="600" height="8" fill="#273542"/>
+<rect x="245" y="142" rx="4.0" width="370" height="8" fill="#edbd76"/>
+<text x="922" y="146" fill="#edbd76" font-size="17" font-weight="600">+37%</text>
+<text x="36" y="192" fill="#f3efe6" font-size="19" font-weight="400">Bolt</text>
+<rect x="245" y="174" rx="4.0" width="600" height="8" fill="#273542"/>
+<rect x="245" y="174" rx="4.0" width="260" height="8" fill="#8fd8cf"/>
+<text x="860" y="192" fill="#8fd8cf" font-size="17" font-weight="600">+26%</text>
+<rect x="245" y="188" rx="4.0" width="600" height="8" fill="#273542"/>
+<rect x="245" y="188" rx="4.0" width="380" height="8" fill="#edbd76"/>
+<text x="922" y="192" fill="#edbd76" font-size="17" font-weight="600">+38%</text>
+<text x="36" y="238" fill="#f3efe6" font-size="19" font-weight="400">Arcane</text>
+<rect x="245" y="220" rx="4.0" width="600" height="8" fill="#273542"/>
+<rect x="245" y="220" rx="4.0" width="270" height="8" fill="#8fd8cf"/>
+<text x="860" y="238" fill="#8fd8cf" font-size="17" font-weight="600">+27%</text>
+<rect x="245" y="234" rx="4.0" width="600" height="8" fill="#273542"/>
+<rect x="245" y="234" rx="4.0" width="390" height="8" fill="#edbd76"/>
+<text x="922" y="238" fill="#edbd76" font-size="17" font-weight="600">+39%</text>
+<text x="36" y="284" fill="#f3efe6" font-size="19" font-weight="400">Physical · full HP</text>
+<rect x="245" y="266" rx="4.0" width="600" height="8" fill="#273542"/>
+<rect x="245" y="266" rx="4.0" width="340" height="8" fill="#8fd8cf"/>
+<text x="860" y="284" fill="#8fd8cf" font-size="17" font-weight="600">+34%</text>
+<rect x="245" y="280" rx="4.0" width="600" height="8" fill="#273542"/>
+<rect x="245" y="280" rx="4.0" width="500" height="8" fill="#edbd76"/>
+<text x="922" y="284" fill="#edbd76" font-size="17" font-weight="600">+50%</text>
+<text x="36" y="330" fill="#f3efe6" font-size="19" font-weight="400">Physical · low HP</text>
+<rect x="245" y="312" rx="4.0" width="600" height="8" fill="#273542"/>
+<rect x="245" y="312" rx="4.0" width="400" height="8" fill="#8fd8cf"/>
+<text x="860" y="330" fill="#8fd8cf" font-size="17" font-weight="600">+40%</text>
+<rect x="245" y="326" rx="4.0" width="600" height="8" fill="#273542"/>
+<rect x="245" y="326" rx="4.0" width="600" height="8" fill="#edbd76"/>
+<text x="922" y="330" fill="#edbd76" font-size="17" font-weight="600">+60%</text>
+</g></svg>
