@@ -3,6 +3,26 @@ for(const link of document.querySelectorAll('[data-film]')){
   const dialog = document.getElementById(link.dataset.film);
   if (!dialog || typeof dialog.showModal !== 'function') continue;
   const player = dialog.querySelector('video');
+  const chapters = [...dialog.querySelectorAll('.chapters button')];
+  if(chapters.length){
+    let current;
+    const highlight = ()=>{
+      const active=chapters.filter(b=>Number(b.dataset.time)<=player.currentTime).pop();
+      if(active===current)return;
+      current?.removeAttribute('aria-current');
+      active?.setAttribute('aria-current','true');
+      current=active;
+    };
+    for(const button of chapters){
+      button.addEventListener('click',()=>{
+        player.currentTime=Number(button.dataset.time);
+        highlight();
+        player.play().catch(()=>{});
+      });
+    }
+    player.addEventListener('timeupdate',highlight);
+    highlight();
+  }
   link.setAttribute('aria-haspopup','dialog');
   link.addEventListener('click', event => {
     if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||event.button!==0)return;
@@ -13,7 +33,7 @@ for(const link of document.querySelectorAll('[data-film]')){
     document.dispatchEvent(new Event('filmchange'));
     player.play().catch(()=>{}); // Native controls remain available if autoplay is restricted.
   });
-  dialog.querySelector('button').addEventListener('click',()=>dialog.close());
+  dialog.querySelector('.film-head button').addEventListener('click',()=>dialog.close());
   dialog.addEventListener('click', e=>{
     if(e.target!==dialog)return;
     const r=dialog.getBoundingClientRect();

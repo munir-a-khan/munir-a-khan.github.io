@@ -65,7 +65,7 @@ The Work section displays the [scanner dashboard screenshot](https://github.com/
 
 ## Portfolio films
 
-The [34-second introduction](assets/intro.mp4) combines original animation, the Job Runner and SkyFlip demo screens above and the AMIGA team’s field photograph from the capstone poster. The narration uses a synthetic voice from OpenAI Sound. [English captions](assets/intro.vtt) and an on-page transcript accompany it.
+The [96-second introduction](assets/intro.mp4?v=20445e95) combines original animation, the Job Runner dashboard, the SkyFlip trade replay described below, the AMIGA team’s field photograph and Kestrel benchmark results from my NREL report. The opening and closing use my own recording. A local AI speech model generated the rest of the narration from my voice sample. The film includes [English captions](assets/intro.vtt?v=20445e95), seven chapter controls and a transcript.
 
 The [32-second SkyFlip replay](assets/skyflip.mp4) uses the dashboard running offline to show one anonymized Precursor Gear trade. A buy order for 11 units filled in two batches. The sale was recorded 17 hours, 53 minutes and 13 seconds after the order. The recorded entry, final sale, fees and net result appear in the film. The exact sell-offer listing time is unknown. The replay shows the offer at the final sale price.
 

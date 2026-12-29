@@ -48,6 +48,12 @@ html:has(dialog.film[open]){overflow:hidden}
 .film :focus-visible{outline:3px solid #adf6d7;outline-offset:3px}
 .film video:focus-visible{outline-offset:-3px}
 .film video,.case-film{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#071513}
+.chapters{display:flex;flex-wrap:wrap;gap:6px;padding:14px 16px 5px}
+.chapters button{cursor:pointer;flex:1 0 auto;min-height:44px;border-radius:6px;background:#183733;border:1px solid #51716b;color:#f6f8f4;font:600 14px/1.2 var(--display);padding:8px 12px}
+.chapters button:hover{background:#325750}
+.chapters button[aria-current]{background:#aff2d6;color:#0c211f;text-decoration:underline;text-underline-offset:4px}
+.film .voice-note{color:#aff2d6;font-size:14px}
+@media(max-width:550px){.chapters{padding-inline:12px}.chapters button{padding-inline:9px}}
 .film details{padding:0 22px;color:#d9ede6;font-size:16px}
 .film details summary,.case-transcript summary{cursor:pointer;min-height:44px;padding:13px 0;line-height:1.45;font-size:15px;font-weight:600}
 .film details summary{color:#aeefd9}
@@ -89,6 +95,6 @@ html:has(dialog.film[open]){overflow:hidden}
   .film-head h2 span{display:block;font-size:14px}
   .film details{padding:0 14px}
 }
-@media(max-width:359px){.intro .film-launch small{display:none}}
+@media(max-width:359px){.intro-links{gap:8px}.intro .film-launch{gap:6px;padding-inline:9px}.intro .film-launch small{font-size:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media(forced-colors:active){.peak span,.motion{border:1px solid ButtonText}.peak[aria-pressed=true] span{outline:2px solid Highlight}}

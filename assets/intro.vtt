@@ -1,38 +1,123 @@
 WEBVTT
 
-00:00:00.360 --> 00:00:02.580
-What happens when a program crashes
+00:00:00.600 --> 00:00:02.540
+Hey, my name is Munir Khan,
 
-00:00:02.580 --> 00:00:04.740
-halfway through a job?
+00:00:02.540 --> 00:00:04.790
+and I'm a software engineer
+who enjoys building things
 
-00:00:05.600 --> 00:00:08.840
-That’s a question Munir Khan
-likes to build around.
+00:00:04.790 --> 00:00:07.090
+that solve interesting problems.
 
-00:00:09.420 --> 00:00:12.950
-In his Python job runner,
-another worker picks up the task,
+00:00:07.500 --> 00:00:09.730
+One of my favorite parts of programming
 
-00:00:12.950 --> 00:00:15.640
-and only one result gets saved.
+00:00:09.730 --> 00:00:11.960
+is taking something complicated
 
-00:00:16.080 --> 00:00:19.900
-In SkyFlip, his Rust dashboard
-checks which orders went through,
+00:00:11.960 --> 00:00:14.130
+and figuring out how to make it
+surprisingly simple.
 
-00:00:19.900 --> 00:00:22.600
-so it won’t spend the same coins twice.
+00:00:14.690 --> 00:00:17.950
+One of the first things I asked
+my Python job runner to do
 
-00:00:23.080 --> 00:00:26.750
-At UC Merced, he connected
-camera and GPS data
+00:00:17.950 --> 00:00:20.040
+was square the number twelve.
 
-00:00:26.750 --> 00:00:29.640
-to a farm robot’s controls.
+00:00:20.390 --> 00:00:22.960
+I knew the answer was
+a hundred and forty-four,
 
-00:00:30.100 --> 00:00:32.100
-Different systems. One question.
+00:00:22.960 --> 00:00:26.400
+but what would happen if I stopped
+the worker halfway through?
 
-00:00:32.100 --> 00:00:33.560
-What happens next?
+00:00:26.960 --> 00:00:28.940
+Another worker picked up the job,
+
+00:00:28.940 --> 00:00:30.880
+and the answer only got saved once.
+
+00:00:31.590 --> 00:00:34.040
+I ran into a similar problem
+with SkyFlip,
+
+00:00:34.040 --> 00:00:37.300
+a Rust dashboard I built
+for the Minecraft economy.
+
+00:00:37.630 --> 00:00:40.540
+Say you place an order
+and the connection drops
+
+00:00:40.540 --> 00:00:42.390
+before you get a confirmation.
+
+00:00:42.390 --> 00:00:44.170
+Do you risk placing it again?
+
+00:00:44.640 --> 00:00:46.740
+Here's a trade I replayed in SkyFlip.
+
+00:00:46.740 --> 00:00:49.050
+I ordered eleven pieces
+of Precursor Gear,
+
+00:00:49.050 --> 00:00:51.360
+and only one came through at first.
+
+00:00:51.800 --> 00:00:54.330
+The other ten arrived
+a couple of minutes later.
+
+00:00:54.440 --> 00:00:57.520
+It took almost eighteen hours
+to see the sale come through.
+
+00:00:57.600 --> 00:01:00.540
+The wallet chart shows what I got back
+after fees.
+
+00:01:01.360 --> 00:01:04.120
+At UC Merced, I worked on a team
+
+00:01:04.120 --> 00:01:06.990
+that built a farm robot
+to estimate crop yields.
+
+00:01:07.490 --> 00:01:10.400
+My part was connecting the cameras
+and GPS
+
+00:01:10.400 --> 00:01:13.280
+to the interface that the operator
+used out in the field.
+
+00:01:14.000 --> 00:01:15.970
+I also worked on Kestrel,
+
+00:01:15.970 --> 00:01:19.330
+a supercomputer at the National
+Renewable Energy Laboratory.
+
+00:01:19.690 --> 00:01:22.730
+I wanted to see how much faster
+a simulation would run
+
+00:01:22.730 --> 00:01:24.710
+as we added more processors,
+
+00:01:24.710 --> 00:01:27.470
+and where the gains
+started to level off.
+
+00:01:28.270 --> 00:01:30.730
+That's what keeps me interested
+in engineering.
+
+00:01:30.990 --> 00:01:34.140
+There's always something new
+to learn, build, and improve.
