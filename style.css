@@ -138,3 +138,26 @@ a,button,summary{touch-action:manipulation}
 }
 @media(max-width:380px){.nav nav{font-size:13px;gap:10px}.github span{display:none}.tech{gap:6px}.intro-links a{font-size:14px}.tech li{padding:3px 6px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* SkyFlip case study */
+.feature-copy .text-link{color:#aff2d6}
+.feature-copy .text-link:hover,.case-recovery a:hover{color:#fff}
+.case-intro{display:grid;grid-template-columns:1fr 1.35fr;align-items:center;gap:clamp(28px,5vw,72px);padding-block:clamp(40px,6vw,84px)}
+.case-intro h1{font-size:clamp(42px,5vw,76px);letter-spacing:-.055em;text-wrap:balance}
+.case-intro figure{margin:0}
+.case-intro img{border-radius:10px}
+.case-intro figcaption,.case-tests .scope{margin-top:14px;color:var(--muted);font-size:14px}
+.case-study .workflow-grid{margin-bottom:clamp(20px,4vw,60px)}
+.case-study .workflow-grid li{border-color:var(--blue);padding-top:16px}
+.case-study .workflow-grid li>span{color:var(--blue);font-family:var(--mono)}
+.case-study .workflow-grid h3{font-size:23px;margin:10px 0 16px}
+.case-study .workflow-grid p,.case-intro p:last-child{font-size:16px;color:var(--muted)}
+.case-recovery{align-items:start;margin-bottom:48px}
+.case-recovery .folio-label{color:#89e6c4}
+.case-recovery h2{font-size:clamp(32px,4vw,56px)}
+.case-recovery dl,.case-recovery dt:first-child{margin:0}
+.case-recovery dt{font-size:18px}
+.case-recovery dd{font-size:16px;color:#ceddd8}
+.case-tests{padding-bottom:60px}
+.case-tests p{max-width:70ch}
+@media(max-width:840px){.case-intro,.case-recovery{grid-template-columns:1fr}.case-intro p:last-child{margin:0}}

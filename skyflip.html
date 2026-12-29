@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkyFlip · Order recovery in Rust — Munir Khan</title>
+<meta name="description" content="How a Rust worker tracks a shared in-game balance, reconciles partial orders and handles timeouts in Hypixel SkyBlock.">
+<link rel="canonical" href="https://munir-a-khan.github.io/skyflip.html">
+<link rel="stylesheet" href="style.css?v=dec29">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav wrap">
+  <a class="identity" href="index.html" aria-label="Munir Khan, home"><b>MK</b><span>Munir Khan</span></a>
+  <nav aria-label="Main navigation"><a href="index.html#skyflip">← Project gallery</a><a href="index.html#contact">Contact</a></nav>
+</header>
+<main id="main" class="wrap case-study">
+  <div class="case-intro">
+    <div>
+      <p class="folio-label">SkyFlip / Rust &amp; SQLite</p>
+      <h1>One wallet, several open orders<span class="period">.</span></h1>
+      <p class="summary">A timeout can hide a successful purchase. Retrying it could spend the same budget twice.</p>
+      <p>I built AutoFlip, a local worker that places and tracks in-game orders on the Hypixel SkyBlock Bazaar in Minecraft. Its SQLite ledger records which coins are already committed, even when the game hasn’t confirmed an order yet.</p>
+    </div>
+    <figure>
+      <a href="assets/skyflip-flipper.png"><img src="assets/skyflip-flipper.png" alt="SkyFlip worker controls and session accounting for a simulated account."></a>
+      <figcaption>AutoFlip controls and session ledger with synthetic data. <a href="assets/skyflip-flipper.png">Open full size</a></figcaption>
+    </figure>
+  </div>
+  <section aria-labelledby="order-title">
+    <div class="section-head"><h2 id="order-title">How an order moves through the worker</h2></div>
+    <ol class="workflow-grid">
+      <li><span>01</span><h3>Reserve the budget</h3><p>Before placing a buy order, the worker checks available coins, inventory capacity and free order slots. It sets aside the cost so a second order can’t reuse those coins.</p></li>
+      <li><span>02</span><h3>Match the receipt</h3><p>The worker submits the price and quantity once. If confirmation is missing, it looks for the matching item, price and quantity in the account’s orders. The budget stays reserved while the outcome is uncertain.</p></li>
+      <li><span>03</span><h3>Track partial fills</h3><p>Only units confirmed as purchased can move to resale. The ledger tracks the outstanding quantity separately and records proceeds as sales settle.</p></li>
+    </ol>
+  </section>
+  <section class="feature case-recovery" aria-labelledby="recovery-title">
+    <div><p class="folio-label">Failure handling</p><h2 id="recovery-title">What can safely repeat?</h2></div>
+    <dl>
+      <dt>When a read times out</dt><dd>The worker can retry an order inspection once. It never uses that retry to repeat a submission or collection.</dd>
+      <dt>When the process restarts</dt><dd>The worker loads pending orders from SQLite and checks them against the account’s open orders, receipts and inventory before resuming.</dd>
+      <dt>When market data goes stale</dt><dd>The feed withholds Bazaar quotes older than 120 seconds. After a failed request, it waits for the longer of the server’s Retry-After interval and its own exponential backoff.</dd>
+    </dl>
+  </section>
+  <section class="case-tests" aria-labelledby="tests-title">
+    <div class="section-head"><h2 id="tests-title">What I tested</h2></div>
+    <p>On December 28, 2026, <strong>73 AutoFlip tests passed</strong> in an offline Rust test run. They covered placement timeouts, competing cancellations, partial fills, wallet limits and recovery after a restart.</p>
+    <p>One test checks what happens after a buy order times out. If the price or quantity is wrong, the worker leaves the order unresolved instead of claiming a different purchase.</p>
+    <p class="scope">Private source · Screenshots use synthetic data. The tests cover software behavior only.</p>
+    <a class="text-link" href="index.html#skyflip">Browse all six SkyFlip screens →</a>
+  </section>
+</main>
+<footer class="wrap"><p>Munir Khan · Software &amp; systems</p><a href="index.html#work">All projects →</a></footer>
+</body>
+</html>
