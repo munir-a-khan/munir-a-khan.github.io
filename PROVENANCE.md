@@ -61,4 +61,12 @@ The Work section displays the [scanner dashboard screenshot](https://github.com/
 - The [DocShots paste queue](https://github.com/munir-a-khan/docshots/blob/97e963b57576dc6dc5fd7bab30ac4313ed9d8c85/docs/screenshots/paste-queue.png) and [job report](https://github.com/munir-a-khan/docshots/blob/97e963b57576dc6dc5fd7bab30ac4313ed9d8c85/docs/screenshots/job-report.png) are original project screenshots.
 - [Reliable Job Runner](https://github.com/munir-a-khan/reliable-job-runner/blob/750c3be7aa9b52e3060225fc0e3f1031721efc55/docs/dashboard.png) shows synthetic jobs. [AION 2 Progress](https://github.com/munir-a-khan/aion-progress/blob/64439bfebdd5833c6d7c3b2b33a18b3e068a81b1/docs/banner.svg) uses the original illustrated project banner.
 - The [Relics gem tier diagram](https://github.com/munir-a-khan/nr-chalices-relics/blob/f2af75152d9c71f218cdfb47ec89c28a278f7fd2/docs/gem-tiers.svg) accompanies the standalone preview. The existing gameplay still shows the separate NR Chalices port.
-- The introductory wireframe is a decorative mathematical surface made for this site. It carries no experimental measurements.
+- The animated wireframe uses a mathematical surface drawn for this site. The peaks group work by technology. Their heights reflect editorial emphasis, with Python at the center. They do not measure proficiency, usage or project performance.
+
+## Portfolio films
+
+The [34-second introduction](assets/intro.mp4) combines original animation, the Job Runner and SkyFlip demo screens above and the AMIGA team’s field photograph from the capstone poster. The narration uses a synthetic voice from OpenAI Sound. [English captions](assets/intro.vtt) and an on-page transcript accompany it.
+
+The [32-second SkyFlip replay](assets/skyflip.mp4) uses the dashboard running offline to show one anonymized Precursor Gear trade. A buy order for 11 units filled in two batches. The sale was recorded 17 hours, 53 minutes and 13 seconds after the order. The recorded entry, final sale, fees and net result appear in the film. The exact sell-offer listing time is unknown. The replay shows the offer at the final sale price.
+
+The recording shifts the dates, compresses the wait and uses an illustrative opening balance and interim prices to isolate this trade. The chart omits unrelated activity. One trade cannot establish a typical return. The screenshot gallery remains entirely synthetic.

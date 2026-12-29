@@ -1,0 +1,38 @@
+WEBVTT
+
+00:00:00.360 --> 00:00:02.580
+What happens when a program crashes
+
+00:00:02.580 --> 00:00:04.740
+halfway through a job?
+
+00:00:05.600 --> 00:00:08.840
+That’s a question Munir Khan
+likes to build around.
+
+00:00:09.420 --> 00:00:12.950
+In his Python job runner,
+another worker picks up the task,
+
+00:00:12.950 --> 00:00:15.640
+and only one result gets saved.
+
+00:00:16.080 --> 00:00:19.900
+In SkyFlip, his Rust dashboard
+checks which orders went through,
+
+00:00:19.900 --> 00:00:22.600
+so it won’t spend the same coins twice.
+
+00:00:23.080 --> 00:00:26.750
+At UC Merced, he connected
+camera and GPS data
+
+00:00:26.750 --> 00:00:29.640
+to a farm robot’s controls.
+
+00:00:30.100 --> 00:00:32.100
+Different systems. One question.
+
+00:00:32.100 --> 00:00:33.560
+What happens next?

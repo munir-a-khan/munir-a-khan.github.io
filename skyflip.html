@@ -7,12 +7,13 @@
 <meta name="description" content="How a Rust worker tracks a shared in-game balance, reconciles partial orders and handles timeouts in Hypixel SkyBlock.">
 <link rel="canonical" href="https://munir-a-khan.github.io/skyflip.html">
 <link rel="stylesheet" href="style.css?v=dec29">
+<link rel="stylesheet" href="portfolio.css">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav wrap">
-  <a class="identity" href="index.html" aria-label="Munir Khan, home"><b>MK</b><span>Munir Khan</span></a>
+  <a class="identity" href="index.html" aria-label="MK Munir Khan, home"><b>MK</b><span>Munir Khan</span></a>
   <nav aria-label="Main navigation"><a href="index.html#skyflip">← Project gallery</a><a href="index.html#contact">Contact</a></nav>
 </header>
 <main id="main" class="wrap case-study">
@@ -24,8 +25,9 @@
       <p>I built AutoFlip, a local worker that places and tracks in-game orders on the Hypixel SkyBlock Bazaar in Minecraft. Its SQLite ledger records which coins are already committed, even when the game hasn’t confirmed an order yet.</p>
     </div>
     <figure>
-      <a href="assets/skyflip-flipper.png"><img src="assets/skyflip-flipper.png" alt="SkyFlip worker controls and session accounting for a simulated account."></a>
-      <figcaption>AutoFlip controls and session ledger with synthetic data. <a href="assets/skyflip-flipper.png">Open full size</a></figcaption>
+      <video class="case-film" width="1600" height="900" controls playsinline preload="none" poster="assets/skyflip.jpg" aria-label="Watch SkyFlip buy and sell Precursor Gear" src="assets/skyflip.mp4"><a href="assets/skyflip.mp4">Watch the trade replay</a></video>
+      <figcaption>One recorded trade, sped up in the dashboard. The example wallet isolates this order. <a href="assets/skyflip-flipper.png">View worker controls</a></figcaption>
+      <details class="case-transcript"><summary>Read the silent replay</summary><p>A buy order fills in two batches, one Precursor Gear and then ten more at 375,205.6 coins each. All 11 sell for 420,316.6 each. The wallet graph updates after collection. The net gain is 438,427.4 coins after 57,793.6 in fees. The ledger recorded the sale nearly 18 hours after the order.</p></details>
     </figure>
   </div>
   <section aria-labelledby="order-title">
