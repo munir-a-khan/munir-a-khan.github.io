@@ -1,6 +1,7 @@
 import {peaks as stack, makeTerrain} from './topography.js?v=radar1';
 import {tools, initRadar, toolIcon} from './ai-tools.js?v=radar1';
-import {projectsFor, initBreakdown} from './project-mix.js?v=ledger2';
+import {projectsFor, initBreakdown} from './project-mix.js?v=stack1';
+import {stackMark} from './stack-icons.js?v=stack1';
 
 const map = document.querySelector('.project-map');
 const surface = map.querySelector('.height-field');
@@ -204,6 +205,11 @@ function buildLayer(){
   lift=peaks.map((_,i)=>Number(i===selected));
   // Buttons stay put as the pins move. Copy the initial projected coordinates.
   anchors=draw(0,0,0,peaks.map((_,i)=>i===0?1:.65)).map(({x,y})=>({x,y:y-8,leader:0}));
+  // Leave room between the two foreground labels. Their pins follow the mesh.
+  if (!ai) {
+    anchors[3].x -= 18;
+    anchors[4].x += 18;
+  }
   order=anchors.map((a,i)=>i).sort((a,b)=>anchors[a].x-anchors[b].x);
   for(const [i,peak] of peaks.entries()){
     const work = cohorts[i];
@@ -213,6 +219,7 @@ function buildLayer(){
     preview.id='work-for-'+i;
     const label = document.createElement('strong');
     label.textContent=peak.name;
+    if(!ai) label.prepend(stackMark(peak.name));
     const example=document.createElement('a');
     example.textContent=work[0].name;
     example.href=work[0].url;
@@ -239,7 +246,10 @@ function buildLayer(){
     const name=document.createElement('span');
     name.textContent=peak.name;
     if(ai) name.prepend(toolIcon(peak));
-    else name.dataset.count=work.length;
+    else {
+      name.prepend(stackMark(peak.name));
+      name.dataset.count=work.length;
+    }
     button.setAttribute('aria-label',peak.name+', '+count+'. Explore breakdown');
     button.append(name);
     button.setAttribute('aria-pressed',String(i===selected));
@@ -323,7 +333,9 @@ function resize(){
   });
   anchors.forEach((a,i)=>{
     const label = points[i].firstElementChild.getBoundingClientRect();
-    a.leader = a.y+22 - (label.bottom-rect.top-2)*H/height;
+    // On small surfaces the foreground labels sit below their pins.
+    const edge = label.top > rect.top+(a.y+22)*height/H ? label.top+2 : label.bottom-2;
+    a.leader = a.y+22 - (edge-rect.top)*H/height;
   });
   paint(elapsed);
 }

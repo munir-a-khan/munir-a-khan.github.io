@@ -1,0 +1,102 @@
+:root{
+  --workplace-green:#038870;
+  --workplace-blue:#2a72b9;
+  --workplace-orange:#ce511f;
+}
+.workplace {
+  padding-block: clamp(32px, 4vw, 56px);
+  border-bottom: 1px solid var(--rule);
+}
+.workplace h2 {
+  font-size: clamp(28px, 3vw, 40px);
+  margin-bottom: 28px;
+  text-wrap: balance;
+}
+.workplace-groups {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(28px, 4vw, 60px);
+}
+.workplace-groups h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 17px;
+  letter-spacing: -.02em;
+  line-height: 1.3;
+}
+.workplace-groups h3::before {
+  content: "";
+  flex: none;
+  width: 22px;
+  height: 3px;
+  background: var(--stripe, var(--workplace-green));
+}
+.workplace-groups > div:nth-child(2) { --stripe: var(--workplace-blue) }
+.workplace-groups > div:nth-child(3) { --stripe: var(--workplace-orange) }
+.workplace-groups ul {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 12px;
+}
+.workplace-groups li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 400;
+  color: var(--body-ink);
+  line-height: 1.35;
+}
+.workplace-groups img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  flex: none;
+}
+.workplace-groups p {
+  max-width: 46ch;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--muted);
+  margin: 0;
+}
+@media (max-width: 1010px) {
+  .workplace-groups { grid-template-columns: 1fr }
+  .workplace-groups > div {
+    display: grid;
+    grid-template-columns: minmax(205px, .95fr) minmax(0, 1.6fr);
+    gap: 8px 32px;
+    align-items: start;
+  }
+  .workplace-groups ul {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    margin: 0;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .workplace-groups h3 { font-size: 18px }
+  .workplace-groups p { font-size: 15px }
+}
+@media (max-width: 838px) {
+  .workplace-groups ul { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+}
+@media (max-width: 636px) {
+  .workplace-groups > div { display: block }
+  .workplace-groups ul { margin: 16px 0 }
+  .workplace-groups p { max-width: none }
+}
+@media (max-width: 405px) {
+  .workplace-groups h3 { font-size: 17px }
+  .workplace-groups img { width: 21px; height: 21px }
+  .workplace-groups li { font-size: 15px; gap: 8px }
+}
+
+@media(min-width:1011px){
+  .workplace-groups>div{display:grid;grid-template-rows:subgrid;grid-row:span 3}
+  .workplace-groups{row-gap:16px}
+  .workplace-groups ul{margin:0}
+}
+@media(max-width:636px){.workplace-groups p{margin:8px 0 16px}}

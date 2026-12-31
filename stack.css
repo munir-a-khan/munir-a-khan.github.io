@@ -1,0 +1,100 @@
+/* Project terrain and its supporting index */
+.stack-mark {
+  width:1.2em;
+  height:1.2em;
+  object-fit:contain;
+  display:inline-block;
+  flex:none;
+  vertical-align:-.22em;
+}
+svg.stack-mark {
+  color:var(--blue);
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.8;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.project-map:not(.ai-layer) .peak span {
+  border-radius:6px;
+  box-shadow:0 2px 4px #12292714;
+  font-weight:650;
+}
+.project-map:not(.ai-layer) .peak span:after {font-weight:550}
+.project-map:not(.ai-layer) .peak:focus-visible {outline:none}
+.project-map:not(.ai-layer) .peak:focus-visible span {outline:2px solid var(--focus);outline-offset:3px}
+.project-map:not(.ai-layer) .peak:is([aria-pressed=true],:active) span {
+  background:var(--label);
+  border-color:var(--blue);
+  box-shadow:0 0 0 1px var(--blue),0 3px 7px #1229271f;
+  color:var(--ink);
+}
+.project-map:not(.ai-layer) .peak:is([aria-pressed=true],:active) span:after {
+  margin:-4px -8px -4px 0;
+  padding:4px 8px 4px 9px;
+  align-self:stretch;
+  display:grid;
+  place-items:center;
+  background:var(--pressed);
+  color:white;
+  border:0;
+  border-radius:0 5px 5px 0;
+}
+.evidence .stack-mark {margin-right:.35em}
+.mix-filter {position:relative}
+.mix-filter .stack-mark {position:absolute;left:13px;top:50%;transform:translateY(-50%);pointer-events:none}
+.mix-filter select {background:var(--label);padding-left:44px}
+#project-mix .dimensions button {display:flex;align-items:center;gap:8px}
+#project-mix .dimensions button:not([aria-pressed=true]) .stack-mark {color:inherit}
+
+/* Tie each legend row to its arc with a proportional rule. */
+#project-mix .chart-key button {
+  position:relative;
+  grid-template-columns:minmax(0,1fr) auto;
+  padding:6px 8px 10px;
+  gap:6px;
+  font-weight:550;
+  border-radius:5px;
+}
+#project-mix .chart-key button:before {
+  position:absolute;
+  inset:auto 8px 4px;
+  width:auto;
+  height:3px;
+  background:linear-gradient(to right,var(--swatch) var(--share),#dfe5df var(--share));
+}
+.chart-key button span,.project-list small span {display:inline-flex;align-items:center;gap:.5em}
+.chart-key b,.donut div,.remaining li {font-variant-numeric:tabular-nums}
+.chart-key [aria-pressed=true] span {text-decoration:none}
+#project-mix .chart-key .marked {background:var(--sea)}
+#project-mix .chart-key [aria-pressed=true] {box-shadow:inset 0 0 0 1px var(--blue)}
+.remaining li {align-items:center;justify-content:start;gap:8px;padding:7px 0;border-top:1px solid var(--rule)}
+.remaining li span {margin-left:auto;white-space:nowrap;color:var(--muted)}
+
+.project-list li {padding-bottom:16px}
+.project-list p {color:var(--body-ink);margin:5px 0 9px}
+.project-list small {display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--muted);font-weight:550}
+.project-list small span {gap:6px}
+.project-list small .stack-mark {width:16px;height:16px}
+.project-list .excluded .stack-mark {filter:grayscale(1)}
+@media (hover:hover) {
+  .project-list li:not(.matches):hover {background:#edf3ed}
+  .mix-filter select:hover {border-color:var(--blue)}
+}
+@media(max-width:530px) {
+  .mix-filter {width:100%;order:3}
+}
+@container (max-width:500px) {
+  .project-map:not(.ai-layer) .peak:nth-child(n+4) {margin-top:72px;--label-offset:-72px}
+}
+@container (max-width:399px) {
+  .project-map:not(.ai-layer) .peak:is([aria-pressed=true],:active) span:after {margin-right:-4px;padding-inline:5px 4px}
+  #project-mix .dimensions {gap:16px}
+  #project-mix .dimensions button {font-size:15px;gap:5px}
+  #project-mix .chart-key button {padding-inline:4px}
+  #project-mix .chart-key button:before {inset-inline:4px}
+}
+@container (max-width:335px) {
+  #project-mix .dimensions {justify-content:space-between;gap:4px}
+  #project-mix .dimensions button {font-size:14px}
+}

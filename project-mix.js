@@ -1,4 +1,5 @@
 import {projects} from './work.js?v=ledger2';
+import {stackMark} from './stack-icons.js?v=stack1';
 
 export function projectsFor(tech) {
   return projects.filter(p => !tech || p.languages.includes(tech) || p.tools.includes(tech));
@@ -40,6 +41,10 @@ export function initBreakdown(peaks, switchPeak, close) {
   const panel = document.getElementById('project-mix');
   const get = selector => panel.querySelector(selector);
   const chooser = get('select');
+  const filter = element('div');
+  filter.className = 'mix-filter';
+  chooser.before(filter);
+  filter.append(chooser);
   const list = get('.project-list');
   const reset = get('.mix-count button');
   const mode = [...panel.querySelectorAll('[data-by]')];
@@ -64,6 +69,7 @@ export function initBreakdown(peaks, switchPeak, close) {
   });
   get('.close-mix').addEventListener('click', close);
   for (const button of mode) {
+    button.prepend(stackMark(button.dataset.by));
     button.addEventListener('click', () => {
       by = button.dataset.by;
       render();
@@ -92,6 +98,8 @@ export function initBreakdown(peaks, switchPeak, close) {
   const entries = new Map(projects.map(p => [p,buildRow(p)]));
   function show(tech, expand = true) {
     chooser.value = tech;
+    filter.querySelector('.stack-mark')?.remove();
+    filter.prepend(stackMark(tech));
     panel.hidden = !expand;
     rows = projectsFor(tech).map(project => entries.get(project));
     for (const {input} of rows) input.checked = true;
@@ -112,11 +120,19 @@ export function initBreakdown(peaks, switchPeak, close) {
     get('.remaining summary').textContent = 'Other ' + by + ' (' + other.length + ')';
     get('.remaining ul').replaceChildren(...other.map(t => {
       const li = element('li', t.label);
+      li.prepend(stackMark(t.label, by));
       li.append(element('span', t.count + ' of ' + total + '  (' + (100*t.count/total).toFixed(1) + '%)'));
       return li;
     }));
     for (const {li, topics, project, input} of rows) {
-      topics.textContent = project[by].join(', ');
+      if (topics.dataset.group !== by) {
+        topics.dataset.group = by;
+        topics.replaceChildren(...project[by].flatMap(tag => {
+          const name = element('span', tag);
+          name.prepend(stackMark(tag, by));
+          return [name, ' '];
+        }));
+      }
       li.classList.toggle('excluded', !input.checked);
     }
     legend.replaceChildren();
@@ -155,9 +171,14 @@ export function initBreakdown(peaks, switchPeak, close) {
       const key = element('button');
       key.type = 'button';
       key.style.setProperty('--swatch', style);
+      key.style.setProperty('--share', share + '%');
       key.title = tag.label + ' (' + tag.count + ' of ' + total + '). Highlight matching projects';
       key.setAttribute('aria-description', tag.count + ' of ' + total + ' entries. Highlight matching projects');
-      key.append(element('span', tag.label), ' ', element('b', tag.percent + '%'));
+      const label = element('span', tag.label);
+      label.prepend(stackMark(tag.label, by));
+      key.append(label, ' ', element('b', tag.percent + '%'));
+      key.addEventListener('focus', () => { if (key.matches(':focus-visible')) highlight(tag); });
+      key.addEventListener('blur', () => highlight(pinned));
       legend.append(key);
       tag.arc = arc;
       tag.key = key;

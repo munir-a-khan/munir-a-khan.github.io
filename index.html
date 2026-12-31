@@ -3,28 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Munir Khan — Software Engineering &amp; IT Support</title>
+<title>Munir Khan | Software Engineering &amp; IT Support</title>
 <meta name="description" content="Munir Khan’s work in software engineering and IT support, from investigating missing alerts and Windows app failures to robotics and NREL research.">
 <link rel="canonical" href="https://munir-a-khan.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://munir-a-khan.github.io/">
-<meta property="og:title" content="Munir Khan — Software Engineering &amp; IT Support">
+<meta property="og:title" content="Munir Khan | Software Engineering &amp; IT Support">
 <meta property="og:description" content="Explore my software projects, IT troubleshooting examples and research on NREL’s Kestrel supercomputer.">
 <meta property="og:image" content="https://munir-a-khan.github.io/assets/skyflip-wallet.png">
 <meta property="og:image:alt" content="SkyFlip wallet dashboard with simulated in-game currency and orders.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f7f8f4">
 <link rel="stylesheet" href="style.css?v=ledger2">
-<link rel="stylesheet" href="portfolio.css?v=radar1">
+<link rel="stylesheet" href="portfolio.css?v=systems1">
+<link rel="stylesheet" href="stack.css?v=stack1">
 <link rel="stylesheet" href="warframe.css?v=ledger3">
 <link rel="stylesheet" href="skyflip-player.css?v=sky4">
+<link rel="stylesheet" href="workplace.css?v=1">
+<link rel="stylesheet" href="troubleshoot.css?v=1">
+<link rel="stylesheet" href="cluster.css?v=1">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav wrap">
   <a class="identity" href="#" aria-label="MK Munir Khan, home"><b>MK</b> <span>Munir Khan</span></a>
-  <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#experience">Research</a><a href="#ai-tools" aria-label="AI tools">AI<span> tools</span></a><a href="#contact">Contact</a><a class="github" href="https://github.com/munir-a-khan">GitHub <span aria-hidden="true">↗</span></a></nav>
+  <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#experience">Research</a><a href="#ai-tools" aria-label="AI tools">AI<span> tools</span></a><a class="help-nav" href="#troubleshooting">Support</a><a href="#contact">Contact</a><a class="github" href="https://github.com/munir-a-khan">GitHub <span aria-hidden="true">↗</span></a></nav>
 </header>
 <main id="main">
 <section class="intro wrap" aria-labelledby="intro">
@@ -33,7 +37,7 @@
     <p class="role">Software engineering <span>&amp;</span> <a href="#support">IT support<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M10 2v15m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a></p>
     <p class="summary">I’ve helped users track down missing alerts, built a market tracker in Rust and tested a combustion simulation on 208 CPU cores.</p>
     <div class="intro-links">
-      <a class="film-launch" href="assets/intro.mp4?v=20445e95" data-film="intro-film">
+      <a class="film-launch" href="assets/intro.mp4?v=43d295c1" data-film="intro-film">
         <svg class="play-mark" aria-hidden="true" viewBox="0 0 72 72" width="68" height="68">
           <g id="film-icon">
             <g class="contours" fill="none" stroke="currentColor" stroke-width="1">
@@ -45,8 +49,8 @@
             <path class="play-triangle" d="M31 27.8a1.3 1.3 0 0 1 2-.98l13.2 8.1a1.3 1.3 0 0 1 0 2.16L33 45.2a1.3 1.3 0 0 1-2-1.1Z"/>
           </g>
         </svg>
-        <span class="film-label">Watch intro <small>1:36</small>
-          <svg aria-hidden="true" viewBox="0 0 126 16" class="voiceprint" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 3v10M4 3.5v9M7 3v10M10 3v10M13 2v12M16 3v10M19 3.5v9M22 3v10M25 3.5v9M28 1v14M31 3v10M34 3v10M37 3v10M40 5.5v5M43 2v12M46 1.5v13M49 2.5v11M52 2.5v11M55 5v6M58 2v12M61 3v10M64 5.5v5M67 4.5v7M70 3v10M73 2.5v11M76 2v12M79 5v6M82 0v16M85 3v10M88 3.5v9M91 2v12M94 3.5v9M97 4v8M100 2.5v11M103 4v8M106 0.5v15M109 3v10M112 2.5v11M115 5v6M118 3.5v9M121 1.5v13M124 6.5v3"/></svg>
+        <span class="film-label">Watch intro <small>2:12</small>
+          <svg aria-hidden="true" viewBox="0 0 126 16" class="voiceprint" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 1.5v13M4 2v12M7 2v12M10 2v12M13 4v8M16 1.5v13M19 1v14M22 4.5v7M25 1.5v13M28 2v12M31 2v12M34 2v12M37 0.5v15M40 6v4M43 0v16M46 5.5v5M49 2v12M52 2.5v11M55 0.5v15M58 4v8M61 1v14M64 3v10M67 1.5v13M70 0.5v15M73 2.5v11M76 0v16M79 3v10M82 6.5v3M85 1.5v13M88 1.5v13M91 3.5v9M94 0v16M97 4v8M100 0.5v15M103 4.5v7M106 1.5v13M109 2v12M112 1v14M115 2v12M118 4v8M121 1v14M124 6v4"/></svg>
         </span>
       </a>
       <a class="text-link" href="#work">Explore my work</a>
@@ -235,7 +239,7 @@
     <h2 id="experience-title">Scientific software,<br>from laptop to supercomputer.</h2>
     <div class="research-intro"><p class="lead">Building portable environments. Measuring what changes when they reach a cluster.</p><div><p>At the National Renewable Energy Laboratory, I built and deployed scientific software containers, then tested CPU scaling, MPI communication, and a combustion simulation on Kestrel.</p><p>My work connected local Docker builds with Apptainer execution on Slurm, including Bash automation, result collection, and investigation of MPI launch and library bindings.</p></div></div>
     <dl class="research-facts"><div><dt>Up to 208</dt><dd>CPU cores in the experiments</dd></div><div><dt>3 benchmark families</dt><dd>CPU MPI, OSU, and PeleC</dd></div><div><dt>10 original figures</dt><dd>Selected from my SULI report</dd></div></dl>
-    <nav class="research-nav" aria-label="NREL research sections"><a href="#nrel-workflow">Workflow</a><a href="#nrel-cpu">CPU scaling</a><a href="#nrel-mpi">MPI communication</a><a href="#nrel-pelec">PeleC</a><a href="#nrel-source">Sources & scope</a></nav>
+    <nav class="research-nav" aria-label="Research sections"><a href="#nrel-workflow">Workflow</a><a href="#nrel-cpu">CPU scaling</a><a href="#nrel-mpi">MPI communication</a><a href="#nrel-pelec">PeleC</a><a href="#nrel-source">Sources &amp; scope</a><a href="#cluster">IndySCC</a><a href="#mlperf">MLPerf</a></nav>
   </header>
   <section class="research-block" id="nrel-workflow" aria-labelledby="workflow-title">
     <div class="research-section-head"><p class="research-number">01 / Engineering workflow</p><h3 id="workflow-title">Build locally. Run on Kestrel. Measure.</h3><p>I matched the build architecture, runtime, scheduler and MPI libraries before collecting results on Kestrel.</p></div>
@@ -300,8 +304,68 @@
     <div><p class="research-number">Research record</p><h3 id="source-title">Original figures, with their context.</h3><p>The graphs above are extracted from my December 19, 2025 SULI technical report. They preserve the original plotted data, axes, and legends; each opens at full resolution. Page and figure numbers refer to that report.</p><p class="scope">This work was part of my undergraduate research. The measurements describe the CPU configurations tested. GPU benchmarking remains future work.</p><details class="source-details"><summary>Test scope & interpretation</summary><p>The selected figures cover CPU scaling, point-to-point and collective MPI communication, and PeleC runtime. CPU scaling is a baseline; the OSU and PeleC figures compare the native and containerized configurations shown in their legends.</p><p>The comparisons include the tested MPI libraries and launch methods. They do not isolate container overhead, establish statistical significance, or prove a universal speedup. Original curves are shown without adding measurements or error bars.</p></details><p class="source-credit">SULI participant: Munir Khan. Research advisors: Arsalane Walid and Matt Selensky.</p></div>
     <figure class="research-poster"><a href="assets/nrel-suli-poster.pdf" aria-label="Open full SULI research poster PDF"><img src="assets/nrel-poster-600.webp" srcset="assets/nrel-poster-600.webp 600w, assets/nrel-poster-1200.webp 1200w" sizes="(max-width: 720px) calc(100vw - 40px), 360px" width="2200" height="2200" loading="lazy" decoding="async" alt="Original SULI draft poster summarizing the Docker-to-Apptainer workflow and native-versus-container benchmarks on Kestrel"></a><figcaption><span aria-hidden="true">Read the project poster (PDF) ↗</span><span>Draft poster with collaborators.</span></figcaption></figure>
   </section>
-  <article class="benchmark research-benchmark"><div><p class="research-number">Additional systems experience</p><h3>Student cluster & benchmark work</h3></div><div><p>Contributed to IndySCC and MLCommons benchmark work, including HPL compiler flags and MPI configuration tuning.</p><div class="inline-links"><a href="https://github.com/munir-a-khan/IndySCC24">IndySCC repository <span aria-hidden="true">↗</span></a><a href="https://github.com/munir-a-khan/cm4mlperf-inference">MLCommons work <span aria-hidden="true">↗</span></a></div></div></article>
 </div>
+</section>
+<section class="cluster" id="cluster" aria-labelledby="cluster-title">
+  <div class="wrap">
+    <div class="cluster-head">
+      <div>
+        <p class="field-kicker">IndySCC 2024 &nbsp; / &nbsp; Student Cluster Competition</p>
+        <h2 id="cluster-title">Running Linpack on 30 nodes</h2>
+      </div>
+      <p>On the same two nodes, our fastest configuration finished <strong>62.72 seconds</strong> ahead of the slowest. We held the matrix size and process grid fixed. All five configurations passed the numerical check.</p>
+    </div>
+    <div class="cluster-compare">
+      <div class="hpl-runs">
+        <h3>Comparing our runs</h3>
+        <p>I tuned compiler flags and MPI settings for High Performance Linpack (HPL), a benchmark that solves a large system of equations. Select a cluster size to see how we split the work.</p>
+        <div class="hpl-axis" aria-hidden="true"><span>Cluster</span><span>TFLOP/s</span></div>
+        <div class="hpl-scale" role="group" aria-label="Select a Linpack result">
+          <a href="https://github.com/KillgoreAlpha/IndySCC24/blob/78a50a91d9d52bc8159ac36b980eb11dab565605/HPL%20Hero%20Run%20best%20outputs/1%20node/HPL1node.out#L75-L83" data-grid="4 8" data-matrix="112960" data-block="160" data-time="732.36"><span>1 node</span> <i style="--bar:11.578%" aria-hidden="true"></i><b>1.312</b><span class="hpl-unit"> teraflops per second</span></a>
+          <a href="https://github.com/KillgoreAlpha/IndySCC24/blob/78a50a91d9d52bc8159ac36b980eb11dab565605/HPL%20Hero%20Run%20best%20outputs/2%20node/HPL2node_moretests.out#L75-L83" data-grid="8 8" data-matrix="160000" data-block="320" data-time="1180"><span>2 nodes</span> <i style="--bar:20.420%" aria-hidden="true"></i><b>2.314</b><span class="hpl-unit"> teraflops per second</span></a>
+          <a href="https://github.com/KillgoreAlpha/IndySCC24/blob/78a50a91d9d52bc8159ac36b980eb11dab565605/HPL%20Hero%20Run%20best%20outputs/4%20node/HPL4node.out#L45-L53" data-grid="8 16" data-matrix="230472" data-block="384" data-time="2209.09"><span>4 nodes</span> <i style="--bar:32.599%" aria-hidden="true"></i><b>3.695</b><span class="hpl-unit"> teraflops per second</span></a>
+          <a href="https://github.com/KillgoreAlpha/IndySCC24/blob/78a50a91d9d52bc8159ac36b980eb11dab565605/HPL%20Hero%20Run%20best%20outputs/8%20node/HPL8node_2.out#L45-L53" data-grid="16 16" data-matrix="326016" data-block="384" data-time="5474.71"><span>8 nodes</span> <i style="--bar:37.233%" aria-hidden="true"></i><b>4.220</b><span class="hpl-unit"> teraflops per second</span></a>
+          <a href="https://github.com/KillgoreAlpha/IndySCC24/blob/78a50a91d9d52bc8159ac36b980eb11dab565605/HPL%20Hero%20Run%20best%20outputs/30%20node/520006000output.log#L298-L318" data-grid="30 32" data-matrix="530000" data-block="2100" data-time="8758.04"><span>30 nodes</span> <i style="--bar:100.000%" aria-hidden="true"></i><b>11.333</b><span class="hpl-unit"> teraflops per second</span></a>
+        </div>
+        <p class="hpl-note">Each bar shows the best passing run in trillions of floating-point operations per second. We used larger matrices on larger clusters, so the workloads differ.</p>
+      </div>
+      <div class="rank-plate">
+        <div class="rank-heading"><span>MPI process grid</span><span>One tile per process</span></div>
+        <canvas width="1080" height="510" id="rank-grid" aria-hidden="true"></canvas>
+        <div class="run-data" aria-live="polite" aria-atomic="true">
+          <h3><span id="rank-count">960 processes</span> <small id="rank-shape">30 × 32 grid</small></h3>
+          <dl>
+            <div><dt>Matrix order</dt><dd id="rank-n">530,000</dd></div>
+            <div><dt>Block size</dt><dd id="rank-block">2,100</dd></div>
+            <div><dt>Runtime</dt><dd id="rank-time">2h 25m 58s</dd></div>
+          </dl>
+          <a id="rank-log" href="https://github.com/KillgoreAlpha/IndySCC24/blob/78a50a91d9d52bc8159ac36b980eb11dab565605/HPL%20Hero%20Run%20best%20outputs/30%20node/520006000output.log#L298-L318">Read the 30-node run log ↗</a>
+        </div>
+      </div>
+    </div>
+    <div class="hpl-detail">
+      <h3>What I submitted</h3>
+      <p>I sent the team’s inputs and logs for all five cluster sizes. The two-node log shows the cleanest comparison. With a 160,000 × 160,000 matrix on an 8 × 8 grid, the times ranged from 1,180 to 1,242.72 seconds.</p>
+      <div class="result-sources"><a href="https://github.com/KillgoreAlpha/IndySCC24/blob/78a50a91d9d52bc8159ac36b980eb11dab565605/HPL%20Hero%20Run%20best%20outputs/2%20node/HPL2node_moretests.out#L19-L93">Compare the five runs ↗</a><a href="https://github.com/KillgoreAlpha/IndySCC24/pull/2">View my pull request ↗</a><a href="https://github.com/munir-a-khan/IndySCC24">IndySCC repository ↗</a></div>
+    </div>
+    <div id="mlperf" class="bert">
+      <div>
+        <p class="field-kicker">MLCommons &nbsp; / &nbsp; MLPerf Inference</p>
+        <h3>Testing BERT on a single GPU</h3>
+        <p>Our team gave BERT a passage and a question, then asked it to pick the words that answered it. We ran PyTorch on an NVIDIA GRID A100X-20C. MLCommons merged my submission into its student results repository.</p>
+        <div class="result-sources"><a href="https://github.com/mlcommons/cm4mlperf-inference/pull/69">View my submission ↗</a><a href="https://github.com/munir-a-khan/cm4mlperf-inference">MLCommons repository ↗</a></div>
+      </div>
+      <div>
+        <dl class="bert-stats">
+          <div><dt>Samples per second</dt><dd>48.10</dd></div>
+          <div><dt>Exact match</dt><dd>83.69<small>%</small></dd></div>
+          <div><dt>F1 score</dt><dd>90.87</dd></div>
+        </dl>
+        <p>The offline run measured throughput. A separate accuracy run checked how often answers matched a reference exactly and how closely the words overlapped.</p>
+        <div class="result-sources"><a href="https://github.com/mlcommons/cm4mlperf-inference/blob/fc6710aba103a42d223b6e3be307a4e90273a356/open/scc135/results/scc135_gpu0.novalocal-reference-gpu-pytorch-cu118/bert-99/offline/performance/run_1/mlperf_log_summary.txt#L1-L47">Performance log ↗</a><a href="https://github.com/mlcommons/cm4mlperf-inference/blob/fc6710aba103a42d223b6e3be307a4e90273a356/open/scc135/results/scc135_gpu0.novalocal-reference-gpu-pytorch-cu118/bert-99/offline/accuracy/accuracy.txt#L1">Accuracy report ↗</a></div>
+      </div>
+    </div>
+  </div>
 </section>
 <section class="wrap toolkit" id="skills" aria-labelledby="skills-title">
   <h2 id="skills-title">Tools I work with</h2>
@@ -310,6 +374,47 @@
     <div><h3>Web &amp; data</h3><ul><li><img width="24" height="24" src="assets/marks/react.svg" alt="">React</li><li><img width="24" height="24" src="assets/marks/fastapi.svg" alt="">FastAPI</li><li><img width="24" height="24" src="assets/marks/sqlite.svg" alt="">SQLite</li><li><img width="24" height="24" src="assets/marks/websockets.svg" alt="">WebSockets</li></ul></div>
     <div><h3>Systems</h3><ul><li><img width="24" height="24" src="assets/marks/linux.svg" alt="">Linux</li><li><img width="24" height="24" src="assets/marks/bash.svg" alt="">Bash</li><li><img width="24" height="24" src="assets/marks/docker.svg" alt="">Docker</li><li><img width="24" height="24" src="assets/marks/git.svg" alt="">Git</li></ul></div>
     <div><h3>Scientific computing</h3><ul><li><img width="24" height="24" src="assets/marks/apptainer.svg" alt="">Apptainer</li><li><img width="24" height="24" src="assets/slurm-symbol.svg" alt="">Slurm</li><li><img width="24" height="24" src="assets/mpi-symbol.svg" alt="">MPI</li></ul></div>
+  </div>
+</section>
+<section class="wrap workplace" id="workplace" aria-labelledby="workplace-title">
+  <h2 id="workplace-title">Desktop &amp; office tools</h2>
+  <div class="workplace-groups">
+    <div>
+      <h3>Operating systems &amp; IT tools</h3>
+      <p>I manage Windows VMs in Hyper-V and use Wireshark to trace network traffic.</p>
+      <ul>
+        <li><img width="24" height="24" loading="lazy" src="assets/workplace/windows.svg" alt="">Windows</li>
+        <li><img width="24" height="24" loading="lazy" src="assets/workplace/macos.svg" alt="">macOS</li>
+        <li><img width="24" height="24" loading="lazy" src="assets/marks/linux.svg" alt="">Linux</li>
+        <li><img width="24" height="24" loading="lazy" src="assets/workplace/powershell.svg" alt="">PowerShell</li>
+        <li><img width="24" height="24" loading="lazy" src="assets/stack/wireshark.svg" alt="">Wireshark</li>
+        <li><img width="24" height="24" loading="lazy" src="assets/workplace/azure.svg" alt="">Azure</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Microsoft 365</h3>
+      <p>I keep track of job applications in Excel and sync my project files through OneDrive.</p>
+      <ul>
+        <li><img width="24" height="24" loading="lazy" src="assets/workplace/word.svg" alt="">Word</li>
+        <li><img width="24" height="24" loading="lazy" src="assets/workplace/excel.svg" alt="">Excel</li>
+        <li><img width="24" height="24" loading="lazy" src="assets/workplace/powerpoint.svg" alt="">PowerPoint</li>
+        <li><img width="24" height="24" loading="lazy" src="assets/workplace/outlook.svg" alt="">Outlook</li>
+        <li><img width="24" height="24" loading="lazy" src="assets/workplace/teams.svg" alt="">Teams</li>
+        <li><img width="24" height="24" loading="lazy" src="assets/workplace/onedrive.svg" alt="">OneDrive</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Google Workspace</h3>
+      <p>When a shared document won’t open, I check which account is signed in and who has access in Drive.</p>
+      <ul>
+        <li><img width="24" height="24" loading="lazy" src="assets/workplace/docs.svg" alt="">Docs</li>
+        <li><img width="24" height="24" loading="lazy" src="assets/stack/sheets.svg" alt="">Sheets</li>
+        <li><img width="24" height="24" loading="lazy" src="assets/workplace/slides.svg" alt="">Slides</li>
+        <li><img width="24" height="24" loading="lazy" src="assets/workplace/gmail.svg" alt="">Gmail</li>
+        <li><img width="24" height="24" loading="lazy" src="assets/workplace/meet.svg" alt="">Meet</li>
+        <li><img width="24" height="24" loading="lazy" src="assets/marks/drive.svg" alt="">Drive</li>
+      </ul>
+    </div>
   </div>
 </section>
 <section class="skills wrap ai-tools" id="ai-tools" aria-labelledby="ai-tools-title">
@@ -355,25 +460,100 @@
   </div>
 </section>
 <section class="support wrap" id="support" aria-labelledby="support-title">
-  <h2 id="support-title">IT support &amp; troubleshooting</h2>
+  <header class="field-intro" id="troubleshooting">
+    <div>
+      <p class="field-kicker">IT support &amp; systems</p>
+      <h2 id="support-title">How I troubleshoot</h2>
+    </div>
+    <p>I ask what last worked and what changed since then. Before I close a ticket, I want to see the user do the thing they came to me for.</p>
+  </header>
+  <div class="fault-study">
+    <div class="fault-visual">
+      <div class="spin-bar" role="group" aria-label="3D workstation view">
+        <span class="spin-hint">Select a layer to follow the diagnosis</span>
+        <div hidden class="spin-options">
+          <button type="button" aria-label="Rotate workstation left" data-turn="-30"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6 3 10l4 4M3 10c2-1 5-2 9-2 6 0 10 2 10 5s-4 5-10 5"/></svg></button>
+          <button type="button" data-reset>Reset</button>
+          <button type="button" aria-label="Rotate workstation right" data-turn="30"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m17 6 4 4-4 4m4-4c-2-1-5-2-9-2-6 0-10 2-10 5s4 5 10 5"/></svg></button>
+        </div>
+      </div>
+      <canvas width="1120" height="1000" aria-hidden="true" id="workstation"></canvas>
+      <div class="fault-layers" hidden role="group" aria-label="Explore the troubleshooting steps">
+        <button type="button" aria-pressed="false" aria-controls="host-note">Host</button>
+        <button type="button" aria-pressed="true" aria-controls="gpu-note">GPU</button>
+        <button type="button" aria-pressed="false" aria-controls="vm-note">Hyper-V</button>
+        <button type="button" aria-pressed="false" aria-controls="app-note">App</button>
+      </div>
+    </div>
+    <div class="fault-copy">
+      <p class="field-kicker">Graphics troubleshooting in Hyper-V</p>
+      <h3>Getting Warframe running again in a Windows VM</h3>
+      <p>After I reset Windows in my virtual machine, Warframe wouldn’t start. My Radeon RX 7800 XT was right there in Device Manager, with no errors.</p>
+      <div class="fault-notes" aria-live="polite" aria-atomic="true">
+        <div id="host-note">
+          <h4>01 &nbsp; Establish a baseline</h4>
+          <p>I used PowerShell on my PC to find the AMD driver Windows was actually using. Its INF file told me which driver package to check against the copy inside the VM.</p>
+          <a class="fault-link" href="https://learn.microsoft.com/en-us/previous-versions/windows/desktop/whqlprov/win32-pnpsigneddriver">Microsoft · Windows driver properties <span aria-hidden="true">↗</span></a>
+        </div>
+        <div id="gpu-note">
+          <h4>02 &nbsp; Test what the GPU can do</h4>
+          <p>I found the clue on the Render tab of <code>dxdiag</code>. Direct3D acceleration was unavailable. That gave me a reason to compare the driver files inside the VM with the ones on my PC.</p>
+          <a class="fault-link" href="https://support.microsoft.com/en-us/windows/hardware/display-graphics/which-version-of-directx-is-on-your-pc">Microsoft · DirectX Diagnostic Tool <span aria-hidden="true">↗</span></a>
+        </div>
+        <div id="vm-note">
+          <h4>03 &nbsp; Check the driver files</h4>
+          <p>The first repair copied 43 files. The game still wouldn’t start. Windows had renamed some files during installation, so I changed my PowerShell script to look up the installed names. It copied 58 files into the powered-off VM.</p>
+          <a class="fault-link" href="https://learn.microsoft.com/en-us/previous-versions/windows/desktop/whqlprov/win32-pnpsigneddrivercimdatafile">Microsoft · Installed driver files <span aria-hidden="true">↗</span></a>
+        </div>
+        <div id="app-note">
+          <h4>04 &nbsp; Repeat the original task</h4>
+          <p>I checked that the VM had a single GPU adapter, started it up and signed back into Warframe. I also tested the script against a failed copy and an existing adapter to make sure a second run wouldn’t add a duplicate.</p>
+          <a class="fault-link" href="https://learn.microsoft.com/en-us/powershell/module/hyper-v/get-vmgpupartitionadapter?view=windowsserver2025-ps">Microsoft · GPU adapter check <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="fault-source">
+    <p class="gpu-note"><strong>How I shared the GPU</strong> I used GPU partitioning (GPU-P) so the host and guest could share the card. Full GPU passthrough would dedicate it to the VM.</p>
+    <div><a href="https://github.com/munir-a-khan/munir-a-khan.github.io/blob/main/diagnostics.md">PowerShell checks <span aria-hidden="true">↗</span></a>
+    <a href="https://github.com/munir-a-khan/munir-a-khan.github.io/blob/main/workstation-model.js">3D model source <span aria-hidden="true">↗</span></a></div>
+  </div>
+  <details class="support-method">
+    <summary>How I’d handle a missing Discord alert <span>Sample support ticket</span></summary>
+    <dl>
+      <div><dt>What I’d ask the player</dt><dd>Which item were you expecting, around what time, and did any other alerts come through? One specific example lets me check the listing against the logs.</dd></div>
+      <div><dt>Where I’d look first</dt><dd>I’d find the post in SQLite and compare it with their saved filters. If it matched, I’d check whether Discord accepted the message. If it never appeared, I’d check the feed.</dd></div>
+      <div><dt>What I’d change</dt><dd>If a filter excluded the item, I’d show the player which rule caused it. I’d save the old settings and test the smallest change against that same post.</dd></div>
+      <div><dt>How I’d close it</dt><dd>I’d ask the player to confirm delivery. If it still failed, I’d hand off the listing, timestamp, filter and delivery status, along with what I tried and how to undo it.</dd></div>
+    </dl>
+  </details>
+  <div class="case-heading">
+    <h3>Other support work</h3>
+    <a href="#workplace">Desktop &amp; office tools ↑</a>
+  </div>
   <div class="support-log">
     <article>
-      <h3>Missing notifications</h3>
+      <h3><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 14 6 4h12l3 10v6H3z M3 14h18M16 17h2M6 17h4"/></svg>Missing disk space</h3>
+      <p>I expanded a virtual disk to 200 GB, but the Windows C: drive stayed the same size. Disk Management showed the missing 50 GB sitting unallocated beside the partition. I checked the available space in Extend Volume.</p>
+      <a href="https://learn.microsoft.com/en-us/windows-server/storage/disk-management/extend-a-basic-volume">Windows disk management</a>
+    </article>
+    <article>
+      <h3><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 10a7 7 0 0 1 14 0v4l2 4H3l2-4z M10 21h4M5 3 2 6M19 3l3 3"/></svg>Missing notifications</h3>
       <p>I used support tickets to investigate missing Discord alerts. I checked the player’s permissions and followed the listing through SQLite logs to see whether a filter excluded it or delivery failed.</p>
       <a href="warframe.html#access">Tickets &amp; access controls</a>
     </article>
     <article>
-      <h3>Windows diagnostics</h3>
+      <h3><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v13H3z M8 21h8M12 17v4M5 11h4l2-4 2 7 2-3h4"/></svg>Windows diagnostics</h3>
       <p>When rivenforge shows “API offline,” the local helper may have failed to start. I documented how to check its installation and export a diagnostic bundle with recent logs and software versions.</p>
       <a href="https://github.com/munir-a-khan/rivenforge/blob/main/docs/troubleshooting.md">Troubleshooting guide</a>
     </article>
     <article>
-      <h3>Failed document imports</h3>
+      <h3><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6z M14 3v6h5M10 13h5M10 17h5"/></svg>Failed document imports</h3>
       <p>If DocShots can’t access a Google Doc, it guides the user through checking sharing permissions. If the network drops, it retries twice and keeps the images it already saved.</p>
       <a href="https://github.com/munir-a-khan/docshots#when-things-go-wrong">Import error handling</a>
     </article>
     <article>
-      <h3>Server maintenance</h3>
+      <h3><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h18v7H3z M3 14h18v7H3z M6 6.5h2M6 17.5h2M17 6.5h1M17 17.5h1"/></svg>Server maintenance</h3>
       <p>I replaced manual updates on a Windows VPS with a routine that checks Node.js, backs up the installation and SQLite files, then verifies the dashboard and commands after each deployment.</p>
       <a href="warframe.html#hosting">Windows VPS setup</a>
     </article>
@@ -384,21 +564,27 @@
 <footer class="wrap"><p>Munir Khan · Software engineering &amp; IT support</p><a href="https://github.com/munir-a-khan/munir-a-khan.github.io/blob/main/PROVENANCE.md">Image sources & project context</a><a href="#">Back to top <span aria-hidden="true">↑</span></a></footer>
 <dialog class="film" id="intro-film" aria-labelledby="intro-title">
   <div class="film-head"><h2 id="intro-title">Munir Khan <span>/ Introduction</span></h2><button type="button" autofocus aria-label="Close introduction">×</button></div>
-  <video controls playsinline preload="none" width="1600" height="900" aria-label="Introduction to Munir’s work" src="assets/intro.mp4?v=20445e95">
-    <track default kind="captions" srclang="en" label="English" src="assets/intro.vtt?v=20445e95">
+  <video controls playsinline preload="none" width="1600" height="900" aria-label="Introduction to Munir’s work" src="assets/intro.mp4?v=43d295c1">
+    <track default kind="captions" srclang="en" label="English" src="assets/intro.vtt?v=43d295c1">
   </video>
   <div class="chapters" role="group" aria-label="Jump to a chapter">
     <button type="button" data-time="0">Intro</button>
-    <button type="button" data-time="14.43">Python</button>
-    <button type="button" data-time="31.39">SkyFlip</button>
-    <button type="button" data-time="44.52">Trade replay</button>
-    <button type="button" data-time="61.12">AMIGA</button>
-    <button type="button" data-time="73.8">Kestrel</button>
-    <button type="button" data-time="88.1">Closing</button>
+    <button type="button" data-time="7.37">IT support</button>
+    <button type="button" data-time="25.19">AI tools</button>
+    <button type="button" data-time="38.81">Debugging</button>
+    <button type="button" data-time="50.3">Python</button>
+    <button type="button" data-time="67.27">SkyFlip</button>
+    <button type="button" data-time="80.4">Trade replay</button>
+    <button type="button" data-time="97.0">AMIGA</button>
+    <button type="button" data-time="109.67">Kestrel</button>
+    <button type="button" data-time="123.97">Closing</button>
   </div>
   <details><summary>Transcript · My voice and AI narration</summary>
     <p class="voice-note">I recorded the opening and closing lines. I used a local AI model to narrate the project stories in my voice.</p>
-    <p>Hey, my name is Munir Khan, and I’m a software engineer who enjoys building things that solve interesting problems. One of my favorite parts of programming is taking something complicated and figuring out how to make it surprisingly simple.</p>
+    <p>Hey, my name is Munir Khan, and I’m a software engineer who enjoys building things that solve interesting problems.</p>
+    <p>I like the troubleshooting side of IT support, too. Say someone opens a ticket because they missed a Discord alert. Did my bot miss the listing, or did the message never reach them? I can look up the listing in my logs, check their filters, and see if Discord accepted the message.</p>
+    <p>This graph shows where I’ve used AI in my projects. I used Claude to pull the required skills out of job postings. With Codex, I built a tool that updates a spreadsheet from a screenshot.</p>
+    <p>When I’m debugging, I give the agent a failing example and a test it has to pass. I also use MCP to inspect compiled code and see what’s changing in memory.</p>
     <p>One of the first things I asked my Python job runner to do was square the number twelve. I knew the answer was a hundred and forty-four, but what would happen if I stopped the worker halfway through? Another worker picked up the job, and the answer only got saved once.</p>
     <p>I ran into a similar problem with SkyFlip, a Rust dashboard I built for the Minecraft economy. Say you place an order and the connection drops before you get a confirmation. Do you risk placing it again?</p>
     <p>Here’s a trade I replayed in SkyFlip. I ordered eleven pieces of Precursor Gear, and only one came through at first. The other ten arrived a couple of minutes later. It took almost eighteen hours to see the sale come through. The wallet chart shows what I got back after fees.</p>
@@ -463,7 +649,9 @@
   </details>
 </dialog>
 <script src="films.js?v=sky4" defer></script>
-<script type="module" src="terrain.js?v=radar1"></script>
+<script type="module" src="terrain.js?v=stack1"></script>
+<script type="module" src="troubleshoot.js?v=1"></script>
+<script type="module" src="cluster.js?v=1"></script>
 <script src="contact.js" defer></script>
 <script src="tour.js?v=ledger2" defer></script>
 </body></html>

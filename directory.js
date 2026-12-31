@@ -39,6 +39,9 @@ function createEntry(project) {
   } else if (url.startsWith('#')) {
     links.append(link(access === 'research' ? 'Results' : 'Overview', 'index.html' + url, name));
   } else if (access === 'team') {
+    if (id === 'indyscc' || id === 'mlperf') {
+      links.append(link('Explore results', id === 'indyscc' ? 'index.html#cluster' : 'index.html#mlperf', name));
+    }
     links.append(link('Merged work', url, name));
   }
   if (repo) {

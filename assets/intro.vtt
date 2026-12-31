@@ -10,114 +10,152 @@ who enjoys building things
 00:00:04.790 --> 00:00:07.090
 that solve interesting problems.
 
-00:00:07.500 --> 00:00:09.730
-One of my favorite parts of programming
+00:00:07.572 --> 00:00:10.822
+I like the troubleshooting side
+of IT support, too.
 
-00:00:09.730 --> 00:00:11.960
-is taking something complicated
+00:00:11.222 --> 00:00:14.768
+Say someone opens a ticket because
+they missed a Discord alert.
 
-00:00:11.960 --> 00:00:14.130
-and figuring out how to make it
-surprisingly simple.
+00:00:15.188 --> 00:00:18.918
+Did my bot miss the listing,
+or did the message never reach them?
 
-00:00:14.690 --> 00:00:17.950
+00:00:19.398 --> 00:00:21.694
+I can look up the listing in my logs,
+
+00:00:21.694 --> 00:00:24.616
+check their filters, and see
+if Discord accepted the message.
+
+00:00:25.476 --> 00:00:28.898
+This graph shows where I've used AI
+in my projects.
+
+00:00:29.318 --> 00:00:33.144
+I used Claude to pull the required
+skills out of job postings.
+
+00:00:33.614 --> 00:00:35.799
+With Codex, I built a tool
+
+00:00:35.799 --> 00:00:38.364
+that updates a spreadsheet
+from a screenshot.
+
+00:00:38.974 --> 00:00:42.069
+When I'm debugging, I give the agent
+a failing example
+
+00:00:42.069 --> 00:00:43.809
+and a test it has to pass.
+
+00:00:44.229 --> 00:00:47.240
+I also use MCP to inspect
+compiled code
+
+00:00:47.240 --> 00:00:49.703
+and see what's changing in memory.
+
+00:00:50.565 --> 00:00:53.825
 One of the first things I asked
 my Python job runner to do
 
-00:00:17.950 --> 00:00:20.040
+00:00:53.825 --> 00:00:55.915
 was square the number twelve.
 
-00:00:20.390 --> 00:00:22.960
+00:00:56.265 --> 00:00:58.835
 I knew the answer was
 a hundred and forty-four,
 
-00:00:22.960 --> 00:00:26.400
+00:00:58.835 --> 00:01:02.275
 but what would happen if I stopped
 the worker halfway through?
 
-00:00:26.960 --> 00:00:28.940
+00:01:02.835 --> 00:01:04.815
 Another worker picked up the job,
 
-00:00:28.940 --> 00:00:30.880
+00:01:04.815 --> 00:01:06.755
 and the answer only got saved once.
 
-00:00:31.590 --> 00:00:34.040
+00:01:07.465 --> 00:01:09.915
 I ran into a similar problem
 with SkyFlip,
 
-00:00:34.040 --> 00:00:37.300
+00:01:09.915 --> 00:01:13.175
 a Rust dashboard I built
 for the Minecraft economy.
 
-00:00:37.630 --> 00:00:40.540
+00:01:13.505 --> 00:01:16.415
 Say you place an order
 and the connection drops
 
-00:00:40.540 --> 00:00:42.390
+00:01:16.415 --> 00:01:18.265
 before you get a confirmation.
 
-00:00:42.390 --> 00:00:44.170
+00:01:18.265 --> 00:01:20.045
 Do you risk placing it again?
 
-00:00:44.640 --> 00:00:46.740
+00:01:20.515 --> 00:01:22.615
 Here's a trade I replayed in SkyFlip.
 
-00:00:46.740 --> 00:00:49.050
+00:01:22.615 --> 00:01:24.925
 I ordered eleven pieces
 of Precursor Gear,
 
-00:00:49.050 --> 00:00:51.360
+00:01:24.925 --> 00:01:27.235
 and only one came through at first.
 
-00:00:51.800 --> 00:00:54.330
+00:01:27.675 --> 00:01:30.205
 The other ten arrived
 a couple of minutes later.
 
-00:00:54.440 --> 00:00:57.520
+00:01:30.315 --> 00:01:33.395
 It took almost eighteen hours
 to see the sale come through.
 
-00:00:57.600 --> 00:01:00.540
+00:01:33.475 --> 00:01:36.415
 The wallet chart shows what I got back
 after fees.
 
-00:01:01.360 --> 00:01:04.120
+00:01:37.235 --> 00:01:39.995
 At UC Merced, I worked on a team
 
-00:01:04.120 --> 00:01:06.990
+00:01:39.995 --> 00:01:42.865
 that built a farm robot
 to estimate crop yields.
 
-00:01:07.490 --> 00:01:10.400
+00:01:43.365 --> 00:01:46.275
 My part was connecting the cameras
 and GPS
 
-00:01:10.400 --> 00:01:13.280
+00:01:46.275 --> 00:01:49.155
 to the interface that the operator
 used out in the field.
 
-00:01:14.000 --> 00:01:15.970
+00:01:49.875 --> 00:01:51.845
 I also worked on Kestrel,
 
-00:01:15.970 --> 00:01:19.330
+00:01:51.845 --> 00:01:55.205
 a supercomputer at the National
 Renewable Energy Laboratory.
 
-00:01:19.690 --> 00:01:22.730
+00:01:55.565 --> 00:01:58.605
 I wanted to see how much faster
 a simulation would run
 
-00:01:22.730 --> 00:01:24.710
+00:01:58.605 --> 00:02:00.585
 as we added more processors,
 
-00:01:24.710 --> 00:01:27.470
+00:02:00.585 --> 00:02:03.345
 and where the gains
 started to level off.
 
-00:01:28.270 --> 00:01:30.730
+00:02:04.145 --> 00:02:06.605
 That's what keeps me interested
 in engineering.
 
-00:01:30.990 --> 00:01:34.140
+00:02:06.865 --> 00:02:10.015
 There's always something new
 to learn, build, and improve.

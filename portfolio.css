@@ -360,7 +360,7 @@ html:has(dialog.film[open]){overflow:hidden}
 .ai-method p{font-size:16px;color:var(--body-ink);margin:0 0 6px}
 .ai-method a,.support-log a{font-weight:600;font-size:15px;color:var(--blue);text-underline-offset:4px}
 .ai-method a:after,.support-log a:after{content:" →"}
-.toolkit,.support{padding-block:clamp(34px,4vw,56px);border-bottom:1px solid var(--rule)}
+.toolkit,.support{padding-block:clamp(32px,4vw,56px);border-bottom:1px solid var(--rule)}
 .toolkit h2,.support h2{font-size:clamp(28px,3vw,40px);margin-bottom:28px;text-wrap:balance}
 .skill-groups{display:grid;grid-template-columns:repeat(4,1fr);gap:30px}
 .skill-groups>div,.ai-familiar>div{--stripe:#038870}
@@ -374,14 +374,14 @@ html:has(dialog.film[open]){overflow:hidden}
 .ai-familiar ul{display:flex;flex-wrap:wrap;gap:13px 19px}
 .ai-familiar li{gap:8px}
 .ai-familiar img{width:19px;height:19px}
-.support-log article{display:grid;grid-template-columns:.88fr 2fr .82fr;align-items:baseline;gap:15px 4%;padding:21px 0;border-top:1px solid var(--rule)}
+.support-log article{display:grid;grid-template-columns:.88fr 2fr .82fr;align-items:baseline;gap:16px 4%;padding:20px 0;border-top:1px solid var(--rule)}
 .support-log article:last-child{padding-bottom:0}
 .support-log h3{font-size:19px;line-height:1.3;letter-spacing:-.025em}
 .support-log p{font-size:16px;color:var(--body-ink);margin:0}
 .support-log a{justify-self:end}
 @media(max-width:1060px){
   .skill-groups{gap:22px}
-  .support-log article{grid-template-columns:1fr 2fr;row-gap:6px}
+  .support-log article{grid-template-columns:1fr 2fr;row-gap:8px}
   .support-log a{grid-column:2;justify-self:start}
 }
 @media(max-width:900px){
@@ -389,7 +389,7 @@ html:has(dialog.film[open]){overflow:hidden}
   .tool-picker{display:grid;grid-template-columns:repeat(3,1fr);gap:0 8px}
 }
 @media(max-width:690px){
-  .ai-tools .ai-method,.support-log article{grid-template-columns:1fr;gap:10px}
+  .ai-tools .ai-method,.support-log article{grid-template-columns:1fr;gap:12px}
   .ai-tools .ai-method{gap:18px}
   .ai-bars{margin-top:0}
   .support-log a{grid-column:auto}
