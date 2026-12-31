@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warframe Market Bot — Munir Khan</title>
+<meta name="description" content="How I grew a Python listing watcher into a multilingual Node.js and Discord alert service, with SQLite diagnostics, user support and a Windows VPS.">
+<link rel="canonical" href="https://munir-a-khan.github.io/warframe.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=ledger2">
+<link rel="stylesheet" href="portfolio.css?v=ledger2">
+<link rel="stylesheet" href="warframe.css?v=ledger2">
+<script src="alerts.js?v=ledger2" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav wrap">
+  <a class="identity" href="index.html" aria-label="MK Munir Khan, home"><b>MK</b> <span>Munir Khan</span></a>
+  <nav aria-label="Main navigation"><a href="index.html#warframe">Home</a><a href="projects.html">Projects</a><a href="index.html#contact">Contact</a></nav>
+</header>
+<main id="main" class="wrap story">
+  <article aria-labelledby="case-title">
+    <header class="story-open">
+      <div class="story-title">
+        <h1 id="case-title">Warframe<br>Market Bot<span class="period">.</span></h1>
+        <p class="story-deck">My first project beyond CRUD started with a trade I didn’t want to miss.</p>
+        <p>In Warframe, a Riven is a weapon upgrade with randomized stats. Two upgrades for the same gun can have very different values. I wanted to know the moment someone offered the combination I was looking for.</p>
+        <p>Eventually other players wanted their own alerts. When someone said they’d missed a listing, I needed to work out whether the bot had seen it, graded it correctly and delivered the message.</p>
+        <p class="story-credit">Munir Khan, 2025–2026. Private source.</p>
+      </div>
+      <section class="examples" aria-labelledby="sample-title">
+        <h2 id="sample-title">Inside a Discord alert</h2>
+        <div class="example-picker" role="group" aria-label="Choose an example alert" hidden>
+          <button type="button" aria-controls="example-0" aria-pressed="true">Boar</button>
+          <button type="button" aria-controls="example-1" aria-pressed="false">Grakata</button>
+          <button type="button" aria-controls="example-2" aria-pressed="false">Burston</button>
+          <button type="button" aria-controls="example-3" aria-pressed="false">Cyngas</button>
+        </div>
+        <div class="example-set" aria-live="polite" aria-atomic="true">
+        <div class="example" id="example-0">
+          <div class="dispatch vintage">
+            <div class="dispatch-top"><span>DRAGONSWFMBOT</span> <span>Trade-ZH</span></div>
+            <div class="excerpt" lang="zh">[Nukor Crita-gelitis] <mark>[Boar Hexa-critatis]</mark> [Bo Croni-loctitio]</div>
+            <h3>Boar Hexa-critatis</h3>
+            <p class="condition">Vintage <span>Rank 8</span> <span>2 rerolls</span></p>
+            <table aria-label="Boar grades and attributes"><thead><tr><th>Grade</th><th>Attribute</th><th>Value</th></tr></thead>
+              <tbody>
+                <tr><td>A−</td><th scope="row">Critical Chance</th><td>+128.4%</td></tr>
+                <tr><td>C−</td><th scope="row">Critical Damage</th><td>+111.3%</td></tr>
+                <tr><td>A+</td><th scope="row">Status Chance</th><td>+132.6%</td></tr>
+                <tr><td>B−</td><th scope="row">Projectile Speed</th><td>−99.6%</td></tr>
+              </tbody>
+            </table>
+            <p class="price">Price unconfirmed</p>
+          </div>
+          <p class="example-story">The Boar had a projectile speed penalty that the game no longer generated for that weapon. The vintage filter caught it among three linked Rivens.</p>
+        </div>
+        <div class="example" id="example-1">
+          <div class="dispatch">
+            <div class="dispatch-top"><span>DRAGONSWFMBOT</span> <span>Trade-ZH</span></div>
+            <div class="excerpt" lang="zh">5000出<mark>[Grakata Crita-satitis]</mark></div>
+            <h3>Grakata Crita-satitis</h3>
+            <p class="condition">Unrolled <span>Rank 8</span> <span>0 rerolls</span></p>
+            <table aria-label="Grakata grades and attributes"><thead><tr><th>Grade</th><th>Attribute</th><th>Value</th></tr></thead>
+              <tbody>
+                <tr><td>B+</td><th scope="row">Multishot</th><td>+116.9%</td></tr>
+                <tr><td>F</td><th scope="row">Critical Damage</th><td>+137.0%</td></tr>
+                <tr><td>B+</td><th scope="row">Critical Chance</th><td>+195.0%</td></tr>
+                <tr><td>A</td><th scope="row">Zoom</th><td>−56.3%</td></tr>
+              </tbody>
+            </table>
+            <p class="price">Price unconfirmed</p>
+          </div>
+          <p class="example-story">The message contained “5000”. The alert left the price unconfirmed because the parser couldn’t reliably assign that number to the listing.</p>
+        </div>
+        <div class="example" id="example-2">
+          <div class="dispatch">
+            <div class="dispatch-top"><span>DRAGONSWFMBOT</span> <span>Trade-ZH</span></div>
+            <div class="excerpt" lang="zh"><mark>[Burston Acri-saticron]</mark></div>
+            <h3>Burston Acri-saticron</h3>
+            <p class="condition">Unrolled <span>Rank 0</span> <span>0 rerolls</span></p>
+            <table aria-label="Burston grades and attributes"><thead><tr><th>Grade</th><th>Attribute</th><th>Value</th></tr></thead>
+              <tbody>
+                <tr><td>B+</td><th scope="row">Critical Damage</th><td>+18.7%</td></tr>
+                <tr><td>B</td><th scope="row">Multishot</th><td>+13.6%</td></tr>
+                <tr><td>C−</td><th scope="row">Critical Chance</th><td>+20.9%</td></tr>
+                <tr><td>B−</td><th scope="row">Puncture</th><td>−14.9%</td></tr>
+              </tbody>
+            </table>
+            <p class="price">Price unconfirmed</p>
+          </div>
+          <p class="example-story">Here the entire trade message was one link. The unranked item had smaller numbers, so the grader had to account for rank before comparing rolls.</p>
+        </div>
+        <div class="example" id="example-3">
+          <div class="dispatch">
+            <div class="dispatch-top"><span>DRAGONSWFMBOT</span> <span>Q&amp;A-ZH</span></div>
+            <div class="excerpt" lang="zh"><mark>[Cyngas Crita-acrican]</mark> 怎么说</div>
+            <h3>Cyngas Crita-acrican</h3>
+            <p class="condition">Unrolled <span>Rank 8</span> <span>0 rerolls</span></p>
+            <table aria-label="Cyngas grades and attributes"><thead><tr><th>Grade</th><th>Attribute</th><th>Value</th></tr></thead>
+              <tbody>
+                <tr><td>F</td><th scope="row">Critical Chance</th><td>+113.5%</td></tr>
+                <tr><td>F</td><th scope="row">Multishot</th><td>+66.4%</td></tr>
+                <tr><td>F</td><th scope="row">Critical Damage</th><td>+88.9%</td></tr>
+                <tr><td>S</td><th scope="row">Impact</th><td>−88.4%</td></tr>
+              </tbody>
+            </table>
+            <p class="price">Price unconfirmed</p>
+          </div>
+          <p class="example-story">A player posted this item in a Chinese Q&A channel. A matching item could appear in a question, so the alert kept the channel visible and left the price open.</p>
+        </div>
+        </div>
+        <p class="source-note">Adapted from four October 2026 screenshots. Message excerpts omit player names and contact commands.</p>
+      </section>
+    </header>
+    <nav class="story-nav" aria-label="Build story">
+      <a href="#prototype">First prototype</a><a href="#ledger">Database</a><a href="#access">Users &amp; support</a><a href="#hosting">Windows VPS</a><a href="#irc">Wireshark &amp; IRC</a><a href="#validation">Field tests</a>
+    </nav>
+    <section id="prototype" class="chapter">
+      <header><p>April 2025 to April 2026</p><h2>From one search to a service</h2></header>
+      <div>
+        <p>In April 2025 I wrote a Python loop that checked Warframe Market for new auctions, compared them with my criteria and sent a message to Discord. It saved me from refreshing the same search.</p>
+        <p>Then I started comparing the grades with the items in the game. A partially ranked Riven could look worse than a fully ranked one just because its displayed numbers were smaller. Some weapons also had variants with different stat ranges. I split out the grader and the code that translated different stat names into a common vocabulary.</p>
+        <p>I kept the Python and JavaScript versions side by side while I tracked down disagreements. In April 2026 I reorganized the bot around Node.js. Polling, grading, user preferences and Discord delivery each had a separate job. I could fix a grade without touching the delivery code.</p>
+      </div>
+    </section>
+    <section class="chapter" id="ledger">
+      <header><p>July 2026</p><h2>Following one alert through SQLite</h2></header>
+      <div>
+        <p>“I didn’t get a message” could mean the search failed, the item missed a filter, or Discord couldn’t deliver it. I needed a record at each step. I used Node’s built-in SQLite module for the history and worker threads for database reads and writes.</p>
+        <dl class="trace">
+          <div><dt>Search</dt><dd>Once a minute, each query recorded poll counts, errors, latency, new listings and matches. I could check whether the search had actually run.</dd></div>
+          <div><dt>Match</dt><dd>For a matching auction I kept its ID, price, reroll count, grades and detection delay. Grouping by weapon <em>and</em> stat combination made price comparisons more useful.</dd></div>
+          <div><dt>Delivery</dt><dd>I stored the result of sending the alert separately. The auction ID let me trace a successful match to a failed notification.</dd></div>
+          <div><dt>Feedback</dt><dd>Players could flag a questionable price or a bad grade. A second vote from the same player on the same listing updated their first one.</dd></div>
+        </dl>
+        <p>I kept the smaller, editable settings in JSON. The access list held Discord IDs and roles. Personal rules, blocked sellers, cooldowns and recent notifications lived separately from the metrics database. I could update someone’s preferences without rewriting the history.</p>
+      </div>
+    </section>
+    <section class="chapter" id="access">
+      <header><p>July to September 2026</p><h2>Adding a player without a restart</h2></header>
+      <div>
+        <p>I used to manage access through configuration. That made adding a person a deployment task. I built a Discord command that let me pick a member and an admin page where I could enter an ID, grant or revoke access, and change a role. The recipient list refreshed immediately.</p>
+        <p>The admin page required a password. A player could request a private, expiring link in Discord to open their own settings. I controlled which languages and channels the collector watched and which features each account could use. Players chose their own weapons, stat requirements, cooldowns and blocked sellers.</p>
+        <p>I added a ticket system so users could report problems. A ticket gave me the player’s account of what went wrong. The admin view showed whether I could reach them by direct message, and the ledger helped me investigate the listing.</p>
+      </div>
+      <div class="proof-pair">
+        <figure>
+          <a href="assets/wf-admin.png"><img loading="lazy" width="1680" height="1074" src="assets/wf-admin.png" alt="Admin view with controls for adding and removing users, roles, direct message availability and reply templates."></a>
+          <figcaption>Admin view. The fourth example user has access but can’t receive a direct message.</figcaption>
+        </figure>
+        <figure>
+          <a href="assets/wf-filters.png"><img loading="lazy" width="1680" height="2067" src="assets/wf-filters.png" alt="Personal filter editor with a sample Grakata search for multishot and critical damage with zero rerolls."></a>
+          <figcaption>Player view. One filter can cover market listings and public trade chat. Open the full editor to see the rule.</figcaption>
+        </figure>
+        <p class="source-note">I rendered both screens offline from my original dashboard templates with example settings, accounts and activity.</p>
+      </div>
+    </section>
+    <section id="hosting" class="chapter">
+      <header><p>Running the service</p><h2>Why a Windows VPS made sense</h2></header>
+      <div>
+        <p>My PC could go to sleep. Other people’s searches still needed to run. I chose a Windows virtual private server from Database Mart. I wanted a desktop for testing the game-side tools and control over the Node.js and Python versions, the files on disk and how the worker restarted.</p>
+        <p>PM2 managed the Node.js process. My first updates meant transferring a ZIP and restarting it by hand. I turned that into a deployment routine that checked Node, backed up the installation and SQLite files, updated dependencies when the manifests changed, and checked the dashboard and commands afterward. The configuration and user data stayed on the host.</p>
+        <p>Keeping a GPU running was expensive. Search, grading and Discord delivery were CPU work, so I moved to a CPU-only VPS. The part I still had to solve was getting public chat into that environment reliably.</p>
+      </div>
+    </section>
+    <section id="irc" class="chapter">
+      <header><p>Public chat research</p><h2>What I learned from Wireshark</h2></header>
+      <div>
+        <p>A marketplace search could only find the trades people listed there. Other offers appeared briefly in the game’s public chat. I spent a long time in Wireshark comparing the traffic I could observe with what appeared in the chat window. I kept coming back to one question. How much of my setup actually needed the game to be running?</p>
+        <p>In September 2026 I used GPT inside a virtual machine to test a standalone client that connected directly to Warframe’s Internet Relay Chat (IRC) service. A separate viewer still relied on the game. Seeing messages arrive in the standalone client showed me that receiving chat and displaying it could run separately.</p>
+        <p>Receiving a line of text was only the beginning. A short item link had to resolve to a weapon and its stats. The message might be in Chinese or Russian, refer to several items, or have a number that meant something other than a price.</p>
+        <p>I grouped matches from a single post into one alert, kept the original channel and language, and added localized reply text. When the bot couldn’t attach a price to the right item, it said so. The Grakata example above is one of those cases.</p>
+      </div>
+    </section>
+    <section id="validation" class="chapter">
+      <header><p>September 2026</p><h2>A connection could look healthy and still miss items</h2></header>
+      <div>
+        <p>One VM run recorded zero reconnects and zero service processing errors. The item decoder still failed on ten links. That was the reason I started tracking the two stages separately.</p>
+        <table class="measurements">
+          <caption>Two separate public chat test runs</caption>
+          <thead><tr><th scope="col">Run</th><th scope="col">Messages</th><th scope="col">Links</th><th scope="col">Decode errors</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">VM test</th><td>695</td><td>431</td><td>10</td></tr>
+            <tr><th scope="row">Expanded</th><td>1,257</td><td>713</td><td>0</td></tr>
+          </tbody>
+        </table>
+        <p>The expanded run decoded all 713 item links. Twenty public channels stayed joined for at least eight minutes and forty-five seconds. In a separate test, two short links still failed. I kept both as regression cases so I could test future changes against them.</p>
+        <p>The dashboard eventually offered 72 channel choices across 18 languages and regions. Selecting which feeds to watch mattered. A player asking about a weapon in Q&amp;A might have exactly the stats I was tracking without offering it for sale.</p>
+      </div>
+    </section>
+    <section class="chapter" id="collection">
+      <header><p>October 2026</p><h2>Taking the collector off my desktop</h2></header>
+      <div>
+        <p>I tried two ways to keep collecting messages. One Windows build ran an Android chat reader in an emulator. It needed virtualization support and enough memory for the emulator alongside the bot. A second build used a companion client with IRC. Both fed the same alert rules.</p>
+        <p>I packaged the runtime with the Windows build and added checks for the host environment. I could follow a public post from chat to a graded Discord alert, but the companion build still needed testing before I could trust it to run unattended on the VPS.</p>
+      </div>
+    </section>
+    <section class="chapter closing">
+      <header><h2>What stayed with me</h2></header>
+      <div>
+        <p>With my first script, I could watch the terminal and tell when it broke. Once somebody else depended on it, I had to be able to explain a missed alert hours later. That changed what I chose to store, what I put on the dashboard and how I tested a release.</p>
+        <p class="source-note">I reconstructed this account from my Git history, archived GPT project conversations, deployment notes, user guide, validation reports and screenshots, along with my recollection of the early research and support work. The source and account data are private.</p>
+        <a class="story-link" href="skyflip.html">How I handle uncertain orders in SkyFlip</a>
+      </div>
+    </section>
+  </article>
+</main>
+<footer class="wrap"><a href="index.html">Munir Khan</a><a href="projects.html">All projects</a></footer>
+</body>
+</html>

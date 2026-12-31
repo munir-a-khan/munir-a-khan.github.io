@@ -1,56 +1,4 @@
-// One entry per project, with each documented tag listed once per category.
-const projects = [
-  {
-    name: 'Reliable Job Runner', url: '#reliable-job-runner',
-    result: 'Recovers a job after a worker crashes without saving a second result.',
-    languages: ['Python'], tools: ['SQLite'], concepts: ['Fault tolerance']
-  },
-  {
-    name: 'SkyFlip', url: '#skyflip',
-    result: 'Checks pending orders against inventory before spending again.',
-    languages: ['Rust', 'JavaScript'], tools: ['SQLite'], concepts: ['Fault tolerance', 'Market analysis']
-  },
-  {
-    name: 'AMIGA', url: '#amiga-title',
-    result: 'Connected camera and GPS data to the operator’s controls on our team’s field robot.',
-    languages: ['Python', 'TypeScript'], tools: ['React', 'FastAPI', 'WebSockets'], concepts: ['Robotics', 'Real-time data']
-  },
-  {
-    name: 'DocShots', url: '#docshots',
-    result: 'Kept 347 screenshots in order across 248 document entries.',
-    languages: ['JavaScript'], tools: ['React', 'Node.js', 'Express', 'PostgreSQL'], concepts: ['Document processing', 'Automation']
-  },
-  {
-    name: 'NREL Kestrel', url: '#nrel',
-    result: 'Measured how a parallel workload scaled to 208 CPU cores.',
-    languages: ['Python', 'Bash'], tools: ['MPI', 'Slurm', 'Docker', 'Apptainer'], concepts: ['Parallel computing', 'Benchmarking']
-  },
-  {
-    name: 'Rental Yield Scanner', url: '#rental-yield-scanner',
-    result: 'Checks GPU rental costs against bids, fees and available depth.',
-    languages: ['Python', 'C'], tools: ['Docker'], concepts: ['Market analysis']
-  },
-  {
-    name: 'rivenforge', url: '#riven-title',
-    result: 'Reads item stats from screenshots and flags uncertain results for review.',
-    languages: ['Python', 'TypeScript', 'Rust'], tools: ['React', 'Tauri', 'FastAPI'], concepts: ['OCR', 'Market analysis']
-  },
-  {
-    name: 'NR Chalices Relics', url: '#nr-chalices',
-    result: 'Builds 30 weapon gem recipes across six root chalices.',
-    languages: ['Python'], tools: ['unittest'], concepts: ['Automation', 'Testing']
-  },
-  {
-    name: 'AION 2 Progress', url: '#aion-progress',
-    result: 'Tracks quests in a spreadsheet and compares character snapshots.',
-    languages: ['Python'], tools: ['Google Sheets', 'Codex'], concepts: ['Automation']
-  },
-  {
-    name: 'Job Search Command Center', url: 'https://github.com/munir-a-khan/job-search-command-center',
-    result: 'Extracts job requirements and tracks applications and follow-ups.',
-    languages: ['Python', 'JavaScript'], tools: ['React', 'FastAPI', 'SQLite'], concepts: ['Automation', 'Document processing']
-  }
-];
+import {projects} from './work.js?v=ledger2';
 
 export function projectsFor(tech) {
   return projects.filter(p => !tech || p.languages.includes(tech) || p.tools.includes(tech));
@@ -177,7 +125,7 @@ export function initBreakdown(peaks, switchPeak, close) {
     note.textContent = total
       ? 'Share of ' + total + ' ' + singular + (total === 1 ? ' entry. ' : ' entries. ') +
         'Each project counts once for each ' + singular + ' it uses.'
-      : 'Select a project to see its ' + by + '.';
+      : size ? 'No ' + by + ' are listed for this selection.' : 'Select a project to see its ' + by + '.';
     let pinned = null;
     function highlight(tag) {
       get('.donut b').textContent = tag ? tag.percent + '%' : total;

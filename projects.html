@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project index — Munir Khan</title>
+<meta name="description" content="Search Munir Khan’s projects by language, tool or topic. Read the Warframe Market Bot and SkyFlip case studies, explore benchmark results and browse public code.">
+<link rel="canonical" href="https://munir-a-khan.github.io/projects.html">
+<meta name="theme-color" content="#f6f8f4">
+<link rel="stylesheet" href="style.css?v=ledger2">
+<link rel="stylesheet" href="portfolio.css?v=ledger2">
+<link rel="stylesheet" href="directory.css?v=ledger2">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav wrap">
+  <a class="identity" href="index.html" aria-label="MK Munir Khan, home"><b>MK</b> <span>Munir Khan</span></a>
+  <nav aria-label="Main navigation"><a href="index.html">Home</a><a href="index.html#project-mix">Project map</a><a href="index.html#contact">Contact</a></nav>
+</header>
+<main class="wrap directory" id="main">
+  <header class="directory-intro">
+    <h1>Project index<span class="period">.</span></h1>
+    <p>Two places to start are the <a href="warframe.html">Warframe Market Bot</a> I built for other players and my <a href="index.html#nrel">experiments on Kestrel</a> with up to 208 CPU cores.</p>
+  </header>
+  <div id="directory-browser" hidden>
+    <form role="search" id="project-search" aria-label="Filter projects">
+      <label for="query">Search projects</label>
+      <div class="search-box">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8.25" cy="8.25" r="5.9"/><path d="M12.5 12.5 18 18"/></svg>
+        <input id="query" name="q" type="search" autocomplete="off" spellcheck="false" placeholder="Name or tool…" aria-controls="directory-list">
+      </div>
+      <label for="area">Area</label>
+      <select id="area" name="area" aria-controls="directory-list">
+        <option value="">All areas</option>
+        <option value="systems">Systems</option>
+        <option value="games">Games</option>
+        <option value="research">Research &amp; robotics</option>
+        <option value="tools">Tools</option>
+        <option value="web">Web</option>
+        <option value="coursework">Coursework</option>
+      </select>
+      <button type="reset">Clear filters</button>
+    </form>
+    <div class="directory-results">
+      <div class="results-head">
+        <h2><span id="result-count" role="status" aria-atomic="true"></span></h2>
+        <a href="#references">Other repositories</a>
+      </div>
+      <ul id="directory-list" aria-labelledby="result-count"></ul>
+      <p id="no-results" hidden>Try a different name or technology, or <button type="reset" form="project-search">clear both filters</button>.</p>
+    </div>
+  </div>
+  <p id="directory-fallback">See the <a href="index.html#work">featured projects</a> and my <a href="https://github.com/munir-a-khan?tab=repositories">public repositories on GitHub</a>. Enable JavaScript to search the full index.</p>
+  <section id="references" aria-labelledby="references-title">
+    <h2 id="references-title">Other repositories</h2>
+    <p>I keep my <a href="https://github.com/munir-a-khan/Munir">profile materials</a>, the <a href="https://github.com/munir-a-khan/Cmsmkhis">Cmsmkhis starter repository</a> and two unmodified reference forks, <a href="https://github.com/munir-a-khan/ros2">ROS 2</a> and <a href="https://github.com/munir-a-khan/fixing-git">fixing-git</a>, outside the project count.</p>
+  </section>
+</main>
+<footer class="wrap"><a href="#main">Back to the index</a><a href="index.html#contact">Contact Munir</a></footer>
+<script type="module" src="directory.js?v=ledger2"></script>
+</body>
+</html>

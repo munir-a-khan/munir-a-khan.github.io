@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Munir Khan — Software Engineer</title>
-<meta name="description" content="Explore Munir Khan’s software, from a Rust market dashboard and a crash recovery demo to agricultural robotics and NREL supercomputing research.">
+<meta name="description" content="Munir Khan’s software engineering portfolio. Explore a multilingual Warframe alert service, SkyFlip, agricultural robotics and NREL supercomputing research.">
 <link rel="canonical" href="https://munir-a-khan.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://munir-a-khan.github.io/">
@@ -14,14 +14,15 @@
 <meta property="og:image:alt" content="SkyFlip wallet dashboard with simulated in-game currency and orders.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f7f8f4">
-<link rel="stylesheet" href="style.css?v=field1">
-<link rel="stylesheet" href="portfolio.css?v=field1">
+<link rel="stylesheet" href="style.css?v=ledger2">
+<link rel="stylesheet" href="portfolio.css?v=ledger2">
+<link rel="stylesheet" href="warframe.css?v=ledger2">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav wrap">
-  <a class="identity" href="#" aria-label="MK Munir Khan, home"><b>MK</b><span>Munir Khan</span></a>
+  <a class="identity" href="#" aria-label="MK Munir Khan, home"><b>MK</b> <span>Munir Khan</span></a>
   <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#experience">Research</a><a href="#contact">Contact</a><a class="github" href="https://github.com/munir-a-khan">GitHub <span aria-hidden="true">↗</span></a></nav>
 </header>
 <main id="main">
@@ -55,7 +56,7 @@
       <img class="terrain" src="assets/terrain.svg" width="620" height="368" alt="">
       <canvas aria-hidden="true"></canvas>
       <div class="peaks" role="toolbar" aria-label="Project technologies. Use the arrow keys to preview and Enter to explore projects."></div>
-      <div class="heat-key" aria-hidden="true">Projects <span>1</span><span>2</span><span>4</span><span>8</span></div>
+      <div class="heat-key" aria-hidden="true">Projects <span>1</span><span>2</span><span>4</span><span>8</span><span>16</span></div>
       <button class="motion" type="button" aria-label="Pause terrain motion"></button>
     </div>
     <div class="map-caption">
@@ -101,7 +102,21 @@
   </div>
 </section>
 <section class="current wrap" id="work" aria-labelledby="current-title">
-  <div class="section-head" id="current"><h2 id="current-title">Current projects</h2><p>Updated <time datetime="2026-12">December 2026</time></p></div>
+  <div class="section-head" id="current"><h2 id="current-title">Selected work</h2><a href="projects.html">Browse all 28 projects</a></div>
+  <article id="warframe" class="market-story" aria-labelledby="warframe-title">
+    <div class="feature-copy">
+      <h3 id="warframe-title">Warframe Market Bot</h3>
+      <ul class="tech" aria-label="Warframe Market Bot technologies"><li>Python</li><li>Node.js</li><li>SQLite</li><li>Discord</li></ul>
+      <p class="feature-lead">How do you spot one rare item in a fast-moving trade chat?</p>
+      <p>I built a bot that watches Warframe’s marketplace and public chat. In one post with three weapon upgrades, it spotted a stat the game no longer offered and sent the player a Discord alert.</p>
+      <p>It was my first project beyond CRUD. Once other people relied on it, I had to find out why an alert went missing without asking them to reproduce it.</p>
+      <a class="story-link" href="warframe.html">Read the build story</a>
+    </div>
+    <figure>
+      <a href="warframe.html#access" aria-label="See how I designed access and support in the Warframe Market Bot dashboard"><img src="assets/wf-admin.png" alt="The original dark bronze WFMBot dashboard showing roles and direct message availability for four demo accounts." width="1680" height="1074" loading="lazy"></a>
+      <figcaption>My admin dashboard with example accounts. I could add a user without restarting the bot.</figcaption>
+    </figure>
+  </article>
   <article class="feature" id="skyflip" aria-labelledby="skyflip-title">
     <div class="feature-copy">
       <h3 id="skyflip-title">SkyFlip</h3>
@@ -189,7 +204,7 @@
       <div class="project-links"><a href="https://github.com/munir-a-khan/aion-progress">View source <span aria-hidden="true">↗</span></a><a href="https://github.com/munir-a-khan/aion-progress#example-update">Example update</a></div>
     </article>
   </div>
-  <p class="also"><strong>Also on GitHub</strong> <a href="https://github.com/munir-a-khan/job-search-command-center">Job Search Command Center <span aria-hidden="true">↗</span></a> <span>React and FastAPI for organizing applications and follow-ups.</span></p>
+  <p class="also"><a href="https://github.com/munir-a-khan/job-search-command-center">Job Search Command Center</a> <span>React and FastAPI for organizing applications and follow-ups.</span> <a href="projects.html">Full project index</a></p>
 </section>
 <section class="work wrap" id="selected-work" aria-labelledby="work-title">
 <div class="section-head"><h2 id="work-title">Selected work</h2><p>Robotics and desktop software</p></div>
@@ -315,8 +330,8 @@
   </details>
 </dialog>
 <script src="films.js?v=20445e95" defer></script>
-<script type="module" src="terrain.js?v=field1"></script>
+<script type="module" src="terrain.js?v=ledger2"></script>
 <script src="contact.js" defer></script>
-<script src="tour.js?v=field1" defer></script>
+<script src="tour.js?v=ledger2" defer></script>
 </body></html>
 

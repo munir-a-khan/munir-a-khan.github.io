@@ -1,7 +1,7 @@
 /* Hallmark · component redesign · editorial · project terrain and trade ledger · existing palette and type */
 /* The map now links project counts to individual evidence. The trade record replaces repeated badges. */
 :root {
-  --heat-0:#ddf1ea; --heat-1:#57cbaa; --heat-2:#b2d876; --heat-4:#ffb536; --heat-8:#eb5525;
+  --heat-0:#ddf1ea; --heat-1:#57cbaa; --heat-2:#b2d876; --heat-4:#ffce52; --heat-8:#fc9130; --heat-16:#e94924;
   --mesh:#174f48ad; --label:#fcfdf9; --hairline:#9cb7ab; --sea:#dfeee6;
   --slice-0:#126858; --slice-1:#e16a37; --slice-2:#539ba9; --slice-3:#e6b24e; --slice-4:#706385;
   --night:#09090f; --focus:#005b49; --pressed:#0c4138;
@@ -32,11 +32,12 @@ html,body{overflow-x:clip}
 .motion:before{content:"";display:block;width:5px;height:13px;border-inline:3px solid currentColor;box-sizing:content-box}
 .motion.paused:before{width:0;height:0;border:7px solid transparent;border-right:0;border-left:11px solid currentColor;margin-left:4px}
 .heat-key{display:flex;align-items:center;position:absolute;bottom:4px;left:0;font-size:14px;color:var(--muted);pointer-events:none}
-.heat-key span{width:28px;text-align:center;color:var(--ink);border-top:6px solid var(--heat-1);line-height:1.4;font-variant-numeric:tabular-nums}
+.heat-key span{width:24px;text-align:center;color:var(--ink);border-top:6px solid var(--heat-1);line-height:1.4;font-variant-numeric:tabular-nums}
 .heat-key span:first-child{margin-left:12px}
 .heat-key span:nth-child(2){border-color:var(--heat-2)}
 .heat-key span:nth-child(3){border-color:var(--heat-4)}
 .heat-key span:nth-child(4){border-color:var(--heat-8)}
+.heat-key span:nth-child(5){border-color:var(--heat-16)}
 .map-caption{border-top:1px solid var(--rule);margin-top:8px;padding-top:12px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .peak-notes{font-size:15px;line-height:1.5;color:var(--muted);display:grid;align-items:center;min-height:3em}
 .evidence strong{color:var(--ink);font-weight:650}

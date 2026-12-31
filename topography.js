@@ -13,7 +13,7 @@ export function makeTerrain(ctx, counts, palette, resolution = 54) {
   const grid = [];
   const {sin, cos, exp, hypot} = Math;
   // A doubling moves one step along the key. Motion never changes a peak's heat.
-  const levels = counts.map(count => 1 + Math.log2(count));
+  const levels = counts.map(count => count ? Math.min(palette.heat.length - 1, 1 + Math.log2(count)) : 0);
   const stops = palette.heat.map(hex => [1,3,5].map(i => parseInt(hex.slice(i,i+2),16)));
   function color(u, v) {
     const level = Math.max(...peaks.map((p,i) => levels[i] *

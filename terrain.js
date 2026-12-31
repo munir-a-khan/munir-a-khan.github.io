@@ -1,5 +1,5 @@
-import {peaks, makeTerrain} from './topography.js?v=field1';
-import {projectsFor, initBreakdown} from './project-mix.js?v=field1';
+import {peaks, makeTerrain} from './topography.js?v=ledger2';
+import {projectsFor, initBreakdown} from './project-mix.js?v=ledger2';
 
 const map = document.querySelector('.project-map');
 const surface = map.querySelector('.height-field');
@@ -8,7 +8,7 @@ const ctx = canvas.getContext('2d');
 const cohorts = peaks.map(p => projectsFor(p.name));
 const tokens = getComputedStyle(map);
 const token = name => tokens.getPropertyValue('--' + name).trim();
-const palette = {heat: [0,1,2,4,8].map(n => token('heat-'+n)), grid: token('mesh')};
+const palette = {heat: [0,1,2,4,8,16].map(n => token('heat-'+n)), grid: token('mesh')};
 const {draw, hit} = makeTerrain(ctx, cohorts.map(c => c.length), palette);
 const controls = surface.querySelector('.peaks');
 const pause = surface.querySelector('.motion');
