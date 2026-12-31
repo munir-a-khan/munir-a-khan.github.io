@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="portfolio.css?v=ledger2">
 <link rel="stylesheet" href="warframe.css?v=ledger2">
 <script src="alerts.js?v=ledger2" defer></script>
+<script src="films.js?v=20445e95" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -26,6 +27,18 @@
         <p class="story-deck">My first project beyond CRUD started with a trade I didn’t want to miss.</p>
         <p>In Warframe, a Riven is a weapon upgrade with randomized stats. Two upgrades for the same gun can have very different values. I wanted to know the moment someone offered the combination I was looking for.</p>
         <p>Eventually other players wanted their own alerts. When someone said they’d missed a listing, I needed to work out whether the bot had seen it, graded it correctly and delivered the message.</p>
+        <a class="film-launch" href="assets/warframe.mp4" data-film="warframe-film">
+          <svg class="play-mark" aria-hidden="true" width="52" height="52" viewBox="0 0 72 72">
+            <g class="contours" fill="none" stroke="currentColor" stroke-width="1">
+              <path d="M35 4C52 1 68 12 69 31S55 67 36 68 5 62 3 43 18 7 35 4Z"/>
+              <path d="M34 8C51 6 64 13 65 30S54 62 37 64 8 58 7 42 19 11 34 8Z"/>
+              <path d="M36 11C51 10 60 16 61 31S52 58 38 60 13 55 11 41 22 13 36 11Z"/>
+            </g>
+            <circle cx="36" cy="36" r="21"/>
+            <path class="play-triangle" d="M31 27.8a1.3 1.3 0 0 1 2-.98l13.2 8.1a1.3 1.3 0 0 1 0 2.16L33 45.2a1.3 1.3 0 0 1-2-1.1Z"/>
+          </svg>
+          <span class="film-label">Watch the demo <small>0:48</small></span>
+        </a>
         <p class="story-credit">Munir Khan, 2025–2026. Private source.</p>
       </div>
       <section class="examples" aria-labelledby="sample-title">
@@ -150,8 +163,8 @@
           <figcaption>Admin view. The fourth example user has access but can’t receive a direct message.</figcaption>
         </figure>
         <figure>
-          <a href="assets/wf-filters.png"><img loading="lazy" width="1680" height="2067" src="assets/wf-filters.png" alt="Personal filter editor with a sample Grakata search for multishot and critical damage with zero rerolls."></a>
-          <figcaption>Player view. One filter can cover market listings and public trade chat. Open the full editor to see the rule.</figcaption>
+          <a href="assets/wf-filters.png?v=mscd"><img loading="lazy" width="1680" height="2067" src="assets/wf-filters.png?v=mscd" alt="Personal filter editor with a sample Grakata search for multishot and critical damage with zero rerolls."></a>
+          <figcaption>Player view. My Grakata filter requires both multishot (MS) and critical damage (CD). I’ve limited it to trade chat and set the maximum rerolls to zero.</figcaption>
         </figure>
         <p class="source-note">I rendered both screens offline from my original dashboard templates with example settings, accounts and activity.</p>
       </div>
@@ -207,5 +220,25 @@
   </article>
 </main>
 <footer class="wrap"><a href="index.html">Munir Khan</a><a href="projects.html">All projects</a></footer>
+<dialog class="film" id="warframe-film" aria-labelledby="warframe-film-title">
+  <div class="film-head"><h2 id="warframe-film-title">Warframe Market Bot <span>/ From chat to Discord</span></h2><button type="button" autofocus aria-label="Close Warframe demo">×</button></div>
+  <video controls playsinline preload="none" width="1600" height="900" aria-label="Setting up a Riven filter and reading four Discord alerts" src="assets/warframe.mp4"></video>
+  <div class="chapters" role="group" aria-label="Warframe demo chapters">
+    <button type="button" data-time="0">Dashboard</button>
+    <button type="button" data-time="4">Alerts</button>
+    <button type="button" data-time="8">Weapon</button>
+    <button type="button" data-time="14">Stats</button>
+    <button type="button" data-time="20">Save filter</button>
+    <button type="button" data-time="25">Grakata</button>
+    <button type="button" data-time="33">Vintage</button>
+    <button type="button" data-time="41">More alerts</button>
+  </div>
+  <details><summary>Read the walkthrough · Silent replay</summary>
+    <p>In my original dashboard, I open Alert settings on an example account and enable trade chat and Vintage alerts. I name a new rifle filter “Unrolled Grakata” and set maximum rerolls to zero. I enter MS for multishot and CD for critical damage in separate groups so both must match. I turn off market listings for this filter and save it.</p>
+    <p>The next four shots show real Discord alerts from October 2026. I hid player names and cropped out contact commands. The dashboard demo runs offline and sends no messages.</p>
+    <p>The Grakata has +116.9% multishot, +137.0% critical damage and zero rerolls. It meets the new conditions, though the original alert used the broader “all” filter.</p>
+    <p>In a post with three linked items, the separate Vintage alert singled out a Boar with −99.6% projectile speed, a penalty the weapon could no longer roll. The last two alerts show an unrolled Burston in Chinese trade chat and a Cyngas in the Chinese Q&amp;A channel.</p>
+  </details>
+</dialog>
 </body>
 </html>

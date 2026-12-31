@@ -77,7 +77,9 @@ The [Warframe Market Bot story](warframe.html) draws on Git history from April 2
 
 ## Portfolio films
 
-The play icon uses original contour lines based on the terrain motif. The waveform below the introduction link summarizes its published soundtrack in 42 equal intervals. The silent SkyFlip replay uses the same play icon without a waveform.
+The play icon uses original contour lines based on the terrain motif. The waveform below the introduction link summarizes its published soundtrack in 42 equal intervals. The silent project replays use the same play icon without a waveform.
+
+The [48-second Warframe demo](assets/warframe.mp4) shows my original dashboard templates running offline with an example account. I captured the filter form as I filled it out and saved the settings in memory. The second half shows excerpts from four actual Discord screenshots with player names masked and direct contact commands cropped out. The Grakata meets the sample conditions, but the original message came from the “all” filter. The Boar came from the separate Vintage alert. The replay sent no messages.
 
 The [96-second introduction](assets/intro.mp4?v=20445e95) combines original animation, the Job Runner dashboard, the SkyFlip trade replay described below, the AMIGA team’s field photograph and Kestrel benchmark results from my NREL report. The opening and closing use my own recording. A local AI speech model generated the rest of the narration from my voice sample. The film includes [English captions](assets/intro.vtt?v=20445e95), seven chapter controls and a transcript.
 
