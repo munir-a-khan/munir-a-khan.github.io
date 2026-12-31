@@ -21,8 +21,8 @@
 <link rel="stylesheet" href="skyflip-player.css?v=sky4">
 <link rel="stylesheet" href="workplace.css?v=1">
 <link rel="stylesheet" href="troubleshoot.css?v=1">
-<link rel="stylesheet" href="cluster.css?v=1">
-<link rel="stylesheet" href="recruiter.css?v=1">
+<link rel="stylesheet" href="cluster.css?v=2">
+<link rel="stylesheet" href="recruiter.css?v=2">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
 <body>
@@ -262,7 +262,7 @@
     <h2 id="experience-title">Running combustion simulations on Kestrel</h2>
     <div class="research-intro"><p class="lead">How much runtime does a container add on a supercomputer?</p><div><p>At the National Renewable Energy Laboratory, I built and deployed scientific software containers, then tested CPU scaling, MPI communication, and a combustion simulation on Kestrel.</p><p>My work connected local Docker builds with Apptainer execution on Slurm, including Bash automation, result collection, and investigation of MPI launch and library bindings.</p></div></div>
     <dl class="research-facts"><div><dt>Up to 208</dt><dd>CPU cores in the experiments</dd></div><div><dt>3 benchmark families</dt><dd>CPU MPI, OSU, and PeleC</dd></div><div><dt>10 original figures</dt><dd>Selected from my SULI report</dd></div></dl>
-    <nav class="research-nav" aria-label="Research sections"><a href="#nrel-workflow">Workflow</a><a href="#nrel-cpu">CPU scaling</a><a href="#nrel-pelec">PeleC</a><a href="#nrel-mpi">MPI communication</a><a href="#nrel-source">Sources &amp; scope</a><a href="#cluster">IndySCC</a><a href="#mlperf">MLPerf</a></nav>
+    <nav class="research-nav" aria-label="Research sections"><a href="#nrel-workflow">Workflow</a><a href="#nrel-cpu">CPU scaling</a><a href="#nrel-pelec">PeleC</a><a href="#nrel-mpi">MPI communication</a><a href="#nrel-source">Sources &amp; scope</a><a href="#cluster">IndySCC 2024</a><a href="#mlperf">MLPerf Inference</a></nav>
   </header>
   <section class="research-block" id="nrel-workflow" aria-labelledby="workflow-title">
     <div class="research-section-head"><p class="research-number">01 / Engineering workflow</p><h3 id="workflow-title">From Apple Silicon to the cluster</h3><p>I matched the build architecture, runtime, scheduler and MPI libraries before collecting results on Kestrel.</p></div>
@@ -354,17 +354,15 @@
 </section>
 <section class="cluster" id="cluster" aria-labelledby="cluster-title">
   <div class="wrap">
-    <div class="cluster-head">
-      <div>
-        <p class="field-kicker">IndySCC 2024 &nbsp; / &nbsp; Student Cluster Competition</p>
-        <h2 id="cluster-title">Running Linpack on 30 nodes</h2>
-      </div>
-      <p>On the same two nodes, our fastest configuration finished <strong>62.72 seconds</strong> ahead of the slowest. We held the matrix size and process grid fixed. All five configurations passed the numerical check.</p>
-    </div>
     <div class="cluster-compare">
       <div class="hpl-runs">
-        <h3>Comparing our runs</h3>
-        <p>I tuned compiler flags and MPI settings for High Performance Linpack (HPL), a benchmark that solves a large system of equations. Select a cluster size to see how we split the work.</p>
+        <header class="cluster-head">
+          <a class="team-link" href="https://sc24.supercomputing.org/2024/09/introducing-the-innovative-indyscc-teams/#:~:text=Team%20PADSYS">UC Merced / Team PADSYS <span aria-hidden="true">↗</span></a>
+          <h2 id="cluster-title">IndySCC 2024</h2>
+          <p>For SC24’s virtual cluster competition, I tuned compiler flags and MPI settings for High Performance Linpack. On 30 nodes, our team reached <strong>11.333 trillion</strong> floating-point operations per second.</p>
+        </header>
+        <h3>Linpack performance</h3>
+        <p class="run-hint" hidden>Select a cluster size to see its MPI process grid.</p>
         <div class="hpl-axis" aria-hidden="true"><span>Cluster</span><span>TFLOP/s</span></div>
         <div class="hpl-scale" role="group" aria-label="Select a Linpack result">
           <a href="https://github.com/KillgoreAlpha/IndySCC24/blob/78a50a91d9d52bc8159ac36b980eb11dab565605/HPL%20Hero%20Run%20best%20outputs/1%20node/HPL1node.out#L75-L83" data-grid="4 8" data-matrix="112960" data-block="160" data-time="732.36"><span>1 node</span> <i style="--bar:11.578%" aria-hidden="true"></i><b>1.312</b><span class="hpl-unit"> teraflops per second</span></a>
@@ -373,11 +371,16 @@
           <a href="https://github.com/KillgoreAlpha/IndySCC24/blob/78a50a91d9d52bc8159ac36b980eb11dab565605/HPL%20Hero%20Run%20best%20outputs/8%20node/HPL8node_2.out#L45-L53" data-grid="16 16" data-matrix="326016" data-block="384" data-time="5474.71"><span>8 nodes</span> <i style="--bar:37.233%" aria-hidden="true"></i><b>4.220</b><span class="hpl-unit"> teraflops per second</span></a>
           <a href="https://github.com/KillgoreAlpha/IndySCC24/blob/78a50a91d9d52bc8159ac36b980eb11dab565605/HPL%20Hero%20Run%20best%20outputs/30%20node/520006000output.log#L298-L318" data-grid="30 32" data-matrix="530000" data-block="2100" data-time="8758.04"><span>30 nodes</span> <i style="--bar:100.000%" aria-hidden="true"></i><b>11.333</b><span class="hpl-unit"> teraflops per second</span></a>
         </div>
-        <p class="hpl-note">Each bar shows the best passing run in trillions of floating-point operations per second. We used larger matrices on larger clusters, so the workloads differ.</p>
+        <p class="hpl-note">Best passing run at each size. Larger clusters used larger matrices, so the workloads differ.</p>
       </div>
       <div class="rank-plate">
-        <div class="rank-heading"><span>MPI process grid</span><span>One tile per process</span></div>
-        <canvas width="1080" height="510" id="rank-grid" aria-hidden="true"></canvas>
+        <div class="rank-heading">
+          <a href="https://sc24.supercomputing.org/students/indyscc/" aria-label="SC24 IndySCC competition page">
+            <img src="assets/marks/sc24.svg" alt="SC24, Atlanta" width="191" height="80">
+          </a>
+          <p>MPI process grid<span>One tile per process</span></p>
+        </div>
+        <canvas width="1296" height="612" id="rank-grid" aria-hidden="true" hidden></canvas>
         <div class="run-data" aria-live="polite" aria-atomic="true">
           <h3><span id="rank-count">960 processes</span> <small id="rank-shape">30 × 32 grid</small></h3>
           <dl>
@@ -390,26 +393,31 @@
       </div>
     </div>
     <div class="hpl-detail">
-      <h3>What I submitted</h3>
-      <p>I sent the team’s inputs and logs for all five cluster sizes. The two-node log shows the cleanest comparison. With a 160,000 × 160,000 matrix on an 8 × 8 grid, the times ranged from 1,180 to 1,242.72 seconds.</p>
+      <h3>Two nodes, five configurations</h3>
+      <p>With the same 160,000 × 160,000 matrix and 8 × 8 process grid, all five runs passed the numerical check. Runtimes ranged from 1,180 to 1,242.72 seconds, a spread of <strong>62.72 seconds</strong>. I submitted the team’s inputs and logs for all five cluster sizes.</p>
       <div class="result-sources"><a href="https://github.com/KillgoreAlpha/IndySCC24/blob/78a50a91d9d52bc8159ac36b980eb11dab565605/HPL%20Hero%20Run%20best%20outputs/2%20node/HPL2node_moretests.out#L19-L93">Compare the five runs ↗</a><a href="https://github.com/KillgoreAlpha/IndySCC24/pull/2">View my pull request ↗</a><a href="https://github.com/munir-a-khan/IndySCC24">IndySCC repository ↗</a></div>
     </div>
-    <div id="mlperf" class="bert">
-      <div>
-        <p class="field-kicker">MLCommons &nbsp; / &nbsp; MLPerf Inference</p>
-        <h3>Testing BERT on a single GPU</h3>
-        <p>Our team gave BERT a passage and a question, then asked it to pick the words that answered it. We ran PyTorch on an NVIDIA GRID A100X-20C. MLCommons merged my submission into its student results repository.</p>
-        <div class="result-sources"><a href="https://github.com/mlcommons/cm4mlperf-inference/pull/69">View my submission ↗</a><a href="https://github.com/munir-a-khan/cm4mlperf-inference">MLCommons repository ↗</a></div>
-      </div>
-      <div>
-        <dl class="bert-stats">
-          <div><dt>Samples per second</dt><dd>48.10</dd></div>
-          <div><dt>Exact match</dt><dd>83.69<small>%</small></dd></div>
-          <div><dt>F1 score</dt><dd>90.87</dd></div>
-        </dl>
-        <p>The offline run measured throughput. A separate accuracy run checked how often answers matched a reference exactly and how closely the words overlapped.</p>
-        <div class="result-sources"><a href="https://github.com/mlcommons/cm4mlperf-inference/blob/fc6710aba103a42d223b6e3be307a4e90273a356/open/scc135/results/scc135_gpu0.novalocal-reference-gpu-pytorch-cu118/bert-99/offline/performance/run_1/mlperf_log_summary.txt#L1-L47">Performance log ↗</a><a href="https://github.com/mlcommons/cm4mlperf-inference/blob/fc6710aba103a42d223b6e3be307a4e90273a356/open/scc135/results/scc135_gpu0.novalocal-reference-gpu-pytorch-cu118/bert-99/offline/accuracy/accuracy.txt#L1">Accuracy report ↗</a></div>
-      </div>
+  </div>
+</section>
+<section id="mlperf" class="bert" aria-labelledby="mlperf-title">
+  <div class="wrap">
+    <div class="bert-story">
+      <a class="ml-logo" href="https://mlcommons.org/working-groups/benchmarks/inference/" aria-label="MLCommons Inference working group">
+        <img src="assets/marks/mlcommons-white.svg" width="214" height="64" alt="MLCommons">
+      </a>
+      <h2 id="mlperf-title">MLPerf Inference</h2>
+      <h3>Testing BERT on a single GPU</h3>
+      <p>Given a passage and a question, could BERT pick out the words that answered it? Our team ran the model in PyTorch on an NVIDIA GRID A100X-20C. MLCommons merged my submission into its student results repository.</p>
+      <div class="result-sources"><a href="https://github.com/mlcommons/cm4mlperf-inference/pull/69">View my submission ↗</a><a href="https://github.com/munir-a-khan/cm4mlperf-inference">MLCommons repository ↗</a></div>
+    </div>
+    <div class="bert-results">
+      <dl class="bert-stats">
+        <div class="throughput"><dt>Samples per second<span>Offline throughput</span></dt><dd>48.10</dd></div>
+        <div class="match"><dt>Exact match</dt><dd>83.69%</dd></div>
+        <div class="f1"><dt>F1 score</dt><dd>90.87 <small>/ 100</small></dd></div>
+      </dl>
+      <p>We measured accuracy in a separate run. Exact match counts answers that matched a reference. F1 gives partial credit for overlapping words.</p>
+      <div class="result-sources"><a href="https://github.com/mlcommons/cm4mlperf-inference/blob/fc6710aba103a42d223b6e3be307a4e90273a356/open/scc135/results/scc135_gpu0.novalocal-reference-gpu-pytorch-cu118/bert-99/offline/performance/run_1/mlperf_log_summary.txt#L1-L47">Performance log ↗</a><a href="https://github.com/mlcommons/cm4mlperf-inference/blob/fc6710aba103a42d223b6e3be307a4e90273a356/open/scc135/results/scc135_gpu0.novalocal-reference-gpu-pytorch-cu118/bert-99/offline/accuracy/accuracy.txt#L1">Accuracy report ↗</a></div>
     </div>
   </div>
 </section>
@@ -695,10 +703,10 @@
   </details>
 </dialog>
 <script src="films.js?v=sky4" defer></script>
-<script src="tracks.js?v=1" defer></script>
+<script src="tracks.js?v=2" defer></script>
 <script type="module" src="terrain.js?v=stack1"></script>
 <script type="module" src="troubleshoot.js?v=1"></script>
-<script type="module" src="cluster.js?v=1"></script>
+<script type="module" src="cluster.js?v=2"></script>
 <script src="contact.js" defer></script>
 <script src="tour.js?v=ledger2" defer></script>
 </body></html>

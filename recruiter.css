@@ -27,7 +27,7 @@
 .current>#rivenforge .project-copy{grid-column:1;grid-row:1}
 .current>#rivenforge figure{grid-column:2;grid-row:1}
 .current>#rivenforge{grid-template-columns:minmax(0,.96fr) minmax(0,1.7fr);gap:clamp(32px,5vw,76px)}
-#work+.experience+.cluster+.current{margin-top:32px}
+#work+.experience+.cluster+.bert+.current{margin-top:32px}
 .disclosures{display:flex;align-items:center;flex-wrap:wrap;list-style:none;margin:12px 0 0;padding:0;gap:4px 0;line-height:1.4;color:var(--muted);font-size:14px;font-weight:600}
 .disclosures li{display:inline-flex;gap:4px;align-items:center}
 .disclosures li+li::before{content:"";width:4px;height:4px;background:currentColor;border-radius:50%;margin:0 8px 0 12px}

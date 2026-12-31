@@ -4,7 +4,7 @@ const options = [...switcher.querySelectorAll('[data-track]')];
 const current = document.getElementById('featured');
 const profiles = new Map([
   ['overview', {ids: [], label: 'Warframe Market Bot'}],
-  ['systems', {ids: ['experience', 'cluster'], label: 'NREL Kestrel and the student cluster benchmarks'}],
+  ['systems', {ids: ['experience', 'cluster', 'mlperf'], label: 'NREL Kestrel, IndySCC 2024 and MLPerf Inference'}],
   ['full-stack', {ids: ['rivenforge'], label: 'rivenforge, the Windows desktop application'}],
   ['it', {ids: ['support'], label: 'Hyper-V graphics troubleshooting'}]
 ]);
