@@ -8,6 +8,8 @@
 <link rel="canonical" href="https://munir-a-khan.github.io/skyflip.html">
 <link rel="stylesheet" href="style.css?v=ledger2">
 <link rel="stylesheet" href="portfolio.css?v=ledger2">
+<link rel="stylesheet" href="skyflip-player.css?v=sky4">
+<script src="films.js?v=sky4" defer></script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
 <body>
@@ -25,9 +27,31 @@
       <p>I built AutoFlip, a local worker that places and tracks in-game orders on the Hypixel SkyBlock Bazaar in Minecraft. Its SQLite ledger records which coins are already committed, even when the game hasn’t confirmed an order yet.</p>
     </div>
     <figure>
-      <video class="case-film" width="1600" height="900" controls playsinline preload="none" poster="assets/skyflip.jpg" aria-label="Watch SkyFlip buy and sell Precursor Gear" src="assets/skyflip.mp4"><a href="assets/skyflip.mp4">Watch the trade replay</a></video>
-      <figcaption>One recorded trade, sped up in the dashboard. The example wallet isolates this order. <a href="assets/skyflip-flipper.png">View worker controls</a></figcaption>
-      <details class="case-transcript"><summary>Read the silent replay</summary><p>A buy order fills in two batches, one Precursor Gear and then ten more at 375,205.6 coins each. All 11 sell for 420,316.6 each. The wallet graph updates after collection. The net gain is 438,427.4 coins after 57,793.6 in fees. The ledger recorded the sale nearly 18 hours after the order.</p></details>
+      <div class="sky-player">
+        <video class="case-film" poster="assets/skyflip.jpg?v=sky4" controls playsinline preload="none" width="1600" height="900" aria-label="SkyFlip buy order, partial fills, resale and wallet movement" src="assets/skyflip.mp4?v=sky4">
+          <track kind="captions" src="assets/skyflip.vtt?v=sky4" srclang="en" label="English">
+          <a href="assets/skyflip.mp4?v=sky4">Watch the trade replay</a>
+        </video>
+        <p class="chapter-note"></p>
+        <div class="chapters" role="group" aria-label="SkyFlip replay chapters">
+          <button type="button" data-time="0" data-note="I ordered 11 Precursor Gear at 375,205.6 coins each. SkyFlip reserved 4,127,261.6 coins.">Order</button>
+          <button type="button" data-time="4.333" data-note="Eight minutes in, one unit arrived. SkyFlip kept the coins for the other ten reserved.">First fill</button>
+          <button type="button" data-time="8.208" data-note="The second fill completed my order. Both receipts now account for all 11 units.">Inventory</button>
+          <button type="button" data-time="12.125" data-note="The replay uses the recorded sale price of 420,316.6 coins per unit for the listing.">Sell offer</button>
+          <button type="button" data-time="16.125" data-note="The example wallet uses estimated resale values until the sale clears.">Wallet</button>
+          <button type="button" data-time="23.333" data-note="All 11 sold nearly 18 hours after I placed the order. Fees came to 57,793.6 coins.">Sale</button>
+          <button type="button" data-time="28" data-note="The sale freed the committed coins. I gained 438,427.4 coins after fees on this trade.">Net gain</button>
+        </div>
+      </div>
+      <figcaption>One recorded trade, sped up in the dashboard. The example wallet isolates this order. <a href="assets/skyflip-flipper.png">View worker controls</a>
+        <details class="case-transcript">
+          <summary>Read the trade walkthrough</summary>
+          <p>SkyFlip reserves 4,127,261.6 coins for 11 Precursor Gear at 375,205.6 each. A tick marks the first fill after 8 minutes and 1 second. Two more ticks mark the remaining ten at 10 minutes and 24 seconds.</p>
+          <p>I replayed the sell offer at the recorded sale price. The exact listing time is unknown. The chart starts with a 10 million coin example wallet and uses illustrative resale values while the offer is open.</p>
+          <p>A chime marks the sale of all 11 units at 420,316.6 each, 17 hours, 53 minutes and 13 seconds after the original buy order. After 57,793.6 in fees, the gain was 438,427.4 coins. No coins remain committed to this order.</p>
+          <p>This replay compresses time and shifts dates to show one anonymized trade. I added music and sound effects for the video.</p>
+        </details>
+      </figcaption>
     </figure>
   </div>
   <section aria-labelledby="order-title">

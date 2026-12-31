@@ -1,0 +1,93 @@
+/* SkyFlip's Midnight palette and the selected-tab treatment from Flipper. */
+.sky-player {
+  --sky-accent:#ccb7ff;
+  --sky-line:#303043;
+  container-type:inline-size;
+  color-scheme:dark;
+  background:#11111a;
+  color:#f5f5fc;
+  border:1px solid var(--sky-line);
+  border-radius:9px;
+}
+dialog.sky-player {
+  width:min(95vw,1180px,max(600px,calc((94dvh - 211px) * 1.77778)));
+}
+dialog.sky-player::backdrop {background:#07070ce8}
+.sky-player .film-head {
+  background:#11111a;
+  padding:6px 10px 6px 18px;
+  border-bottom:1px solid var(--sky-line);
+}
+.sky-player .film-head h2 {display:flex;align-items:center;gap:10px;font-size:21px}
+.sky-player .film-head h2 span {font-size:15px;color:#c4c5d8;letter-spacing:0}
+.sky-player .film-head button {background:transparent;border-radius:5px;color:#c4c5d8}
+.sky-player .film-head button:hover {background:#232335;color:white}
+.sky-player video {display:block;width:100%;height:auto;aspect-ratio:16 / 9;background:#07070c}
+.sky-player video.case-film {border-radius:8px 8px 0 0}
+.sky-player .chapter-note {
+  display:grid;
+  place-items:center;
+  min-height:50px;
+  border-top:1px solid var(--sky-line);
+  text-align:center;
+  text-wrap:balance;
+  font-size:16px;
+  line-height:1.4;
+  margin:0;
+  padding:12px 18px;
+  font-variant-numeric:tabular-nums;
+}
+.sky-player .chapter-note:empty {display:none}
+.sky-player .chapters {
+  display:grid;
+  grid-template-columns:repeat(7,minmax(0,1fr));
+  padding:0;
+  margin:0 14px;
+  gap:0;
+  border-top:1px solid var(--sky-line);
+}
+.sky-player .chapter-note:empty + .chapters {display:none}
+.sky-player .chapters button {
+  background:transparent;
+  border:0;
+  color:#c4c5d8;
+  border-radius:4px 4px 0 0;
+  border-bottom:3px solid transparent;
+  font-weight:500;
+  padding:8px 1px 5px;
+}
+.sky-player .chapters button:hover {background:#232335;color:#f5f5fc}
+.sky-player .chapters button[aria-current] {
+  color:var(--sky-accent);
+  border-bottom-color:currentColor;
+  background:#2b2342;
+  text-decoration:none;
+  font-weight:650;
+}
+.sky-player button,.sky-player summary {-webkit-tap-highlight-color:#ccb7ff25}
+.sky-player :focus-visible {outline:3px solid #d2baff;outline-offset:-3px}
+.sky-player details {color:#c4c5d8;border-top:1px solid var(--sky-line)}
+.sky-player details summary {color:var(--sky-accent)}
+.sky-player details summary:hover {color:white}
+.case-intro figure {min-width:0}
+@container (max-width:720px) {
+  .sky-player .film-head {padding:2px 6px 2px 13px}
+  .sky-player .film-head h2 {font-size:18px;gap:7px}
+  .sky-player .film-head h2 span {font-size:14px}
+  .sky-player .chapter-note {font-size:15px;min-height:4.1em;padding:8px 12px}
+}
+@container (max-width:575px) {
+  .sky-player .chapters {grid-template-columns:repeat(12,minmax(0,1fr));margin-inline:8px}
+  .sky-player .chapters button {grid-column:span 3}
+  .sky-player .chapters button:nth-child(n+5) {grid-column:span 4}
+}
+@container (max-width:399px) {
+  .sky-player .chapters button {font-size:13px}
+  .sky-player .chapter-note {min-height:5.5em}
+}
+@media(max-height:500px) and (orientation:landscape) {
+  dialog.sky-player {width:min(95vw,calc((94dvh - 51px) * 1.77778))}
+}
+@media(forced-colors:active) {
+  .sky-player .chapters button[aria-current] {text-decoration:underline}
+}

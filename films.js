@@ -1,10 +1,8 @@
-// Plain links open the MP4 directly on browsers without dialog support.
-for(const link of document.querySelectorAll('[data-film]')){
-  const dialog = document.getElementById(link.dataset.film);
-  if (!dialog || typeof dialog.showModal !== 'function') continue;
-  const player = dialog.querySelector('video');
-  const note = dialog.querySelector('.chapter-note');
-  const chapters = [...dialog.querySelectorAll('.chapters button')];
+// A chapter list works with either an embedded video or a dialog.
+for(const viewer of document.querySelectorAll('dialog.film, .sky-player')){
+  const player = viewer.querySelector('video');
+  const note = viewer.querySelector('.chapter-note');
+  const chapters = [...viewer.querySelectorAll('.chapters button')];
   if(chapters.length){
     let current;
     const highlight = ()=>{
@@ -23,8 +21,16 @@ for(const link of document.querySelectorAll('[data-film]')){
       });
     }
     player.addEventListener('timeupdate',highlight);
+    player.addEventListener('seeked',highlight);
     highlight();
   }
+}
+
+// Plain links open the MP4 directly on browsers without dialog support.
+for(const link of document.querySelectorAll('[data-film]')){
+  const dialog = document.getElementById(link.dataset.film);
+  if (!dialog || typeof dialog.showModal !== 'function') continue;
+  const player = dialog.querySelector('video');
   link.setAttribute('aria-haspopup','dialog');
   link.addEventListener('click', event => {
     if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||event.button!==0)return;
