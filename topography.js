@@ -7,7 +7,7 @@ export const peaks = [
   {name: 'MPI', u: .07, v: .79, rise: 62, width: .26}
 ];
 
-export function makeTerrain(ctx, counts, palette, resolution = 54) {
+export function makeTerrain(ctx, counts, palette, resolution = 54, landmarks = peaks) {
   const n = resolution;
   const stride = n + 1;
   const grid = [];
@@ -16,7 +16,7 @@ export function makeTerrain(ctx, counts, palette, resolution = 54) {
   const levels = counts.map(count => count ? Math.min(palette.heat.length - 1, 1 + Math.log2(count)) : 0);
   const stops = palette.heat.map(hex => [1,3,5].map(i => parseInt(hex.slice(i,i+2),16)));
   function color(u, v) {
-    const level = Math.max(...peaks.map((p,i) => levels[i] *
+    const level = Math.max(...landmarks.map((p,i) => levels[i] *
       exp(-((u-p.u)**2 + (v-p.v)**2)/(2*p.width*p.width))));
     const low = Math.min(Math.floor(level), stops.length-2);
     return 'rgb(' + stops[low].map((c,i) => Math.round(c+(stops[low+1][i]-c)*(level-low))).join(',') + ')';
@@ -24,15 +24,15 @@ export function makeTerrain(ctx, counts, palette, resolution = 54) {
   const colors = Array.from({length:n}, (_,i) =>
     Array.from({length:stride}, (_,j) => color(2*j/n-1, (2*i+1)/n-1)));
   function sample(u,v) {
-    const weights = peaks.map(p => exp(-((u-p.u)**2 + (v-p.v)**2)/(2*p.width*p.width)));
+    const weights = landmarks.map(p => exp(-((u-p.u)**2 + (v-p.v)**2)/(2*p.width*p.width)));
     return { u, v, weights, nearest:weights.indexOf(Math.max(...weights)),
-      base: weights.reduce((z,w,i) => z + peaks[i].rise*w,0),
+      base: weights.reduce((z,w,i) => z + landmarks[i].rise*w,0),
       falloff: (1-u*u)*(1-v*v), x:0, y:0 };
   }
   for(let i=0;i<=n;i++){
     for(let j=0;j<=n;j++) grid.push(sample(2*j/n-1, 2*i/n-1));
   }
-  const pins = peaks.map(p => sample(p.u,p.v));
+  const pins = landmarks.map(p => sample(p.u,p.v));
   // Resolve clicks against the projected grid, including the moving front ridges.
   function hit(x,y) {
     const pin = pins.findIndex(p => hypot(x-p.x,y-p.y) < 12);
