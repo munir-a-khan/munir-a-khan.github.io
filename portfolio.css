@@ -223,5 +223,22 @@ html:has(dialog.film[open]){overflow:hidden}
   .film-label small{font-size:12px}
   .intro-links .text-link,#skyflip .text-link{font-size:14px}
 }
+/* AI tools share the skills grid, separate from the project map's stack counts. */
+.ai-tools dl{margin:24px 0 0}
+.ai-tools dl div{display:grid;grid-template-columns:7.5rem 1fr;gap:16px;align-items:baseline;padding:14px 0;border-top:1px solid var(--rule)}
+.ai-tools dt,.ai-tools dd,.ai-examples p:last-child{margin:0}
+.ai-tools dt{font-size:15px}
+.ai-tools dd,.ai-examples p{font-size:16px;line-height:1.55;color:var(--body-ink)}
+.ai-examples h3{margin:5px 0 19px}
+.ai-examples a{color:var(--blue);font-weight:600;text-underline-offset:3px}
+.ai-examples a:focus-visible{outline-offset:2px}
+@media(max-width:1000px){
+  .ai-tools dl div{grid-template-columns:1fr;gap:2px;padding:11px 0}
+}
+@media(max-width:720px){
+  .ai-tools dl{margin-top:18px}
+  .ai-examples h3{margin:0 0 14px}
+}
+@media(max-width:379px){.nav a[href="#ai-tools"] span{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media(forced-colors:active){.peak span,.motion{border:1px solid ButtonText}.peak[aria-pressed=true] span{outline:2px solid Highlight}}
