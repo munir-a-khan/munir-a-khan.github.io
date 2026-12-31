@@ -3,6 +3,7 @@ for(const link of document.querySelectorAll('[data-film]')){
   const dialog = document.getElementById(link.dataset.film);
   if (!dialog || typeof dialog.showModal !== 'function') continue;
   const player = dialog.querySelector('video');
+  const note = dialog.querySelector('.chapter-note');
   const chapters = [...dialog.querySelectorAll('.chapters button')];
   if(chapters.length){
     let current;
@@ -11,6 +12,7 @@ for(const link of document.querySelectorAll('[data-film]')){
       if(active===current)return;
       current?.removeAttribute('aria-current');
       active?.setAttribute('aria-current','true');
+      if(note)note.textContent = active?.dataset.note || '';
       current=active;
     };
     for(const button of chapters){

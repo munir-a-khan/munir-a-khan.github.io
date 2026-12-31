@@ -16,7 +16,7 @@
 <meta name="theme-color" content="#f7f8f4">
 <link rel="stylesheet" href="style.css?v=ledger2">
 <link rel="stylesheet" href="portfolio.css?v=ledger2">
-<link rel="stylesheet" href="warframe.css?v=ledger2">
+<link rel="stylesheet" href="warframe.css?v=ledger3">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
 <body>
@@ -111,7 +111,7 @@
       <p>I built a bot that watches Warframe’s marketplace and public chat. In one post with three weapon upgrades, it spotted a stat the game no longer offered and sent the player a Discord alert.</p>
       <p>It was my first project beyond CRUD. Once other people relied on it, I had to find out why an alert went missing without asking them to reproduce it.</p>
       <div class="replay-links">
-        <a class="film-launch" href="assets/warframe.mp4" data-film="warframe-film">
+        <a class="film-launch" href="assets/warframe.mp4?v=ledger3" data-film="warframe-film">
           <svg class="play-mark" aria-hidden="true" width="52" height="52" viewBox="0 0 72 72"><use href="#film-icon"/></svg>
           <span class="film-label">Watch the demo <small>0:48</small></span>
         </a>
@@ -119,7 +119,7 @@
       </div>
     </div>
     <figure>
-      <a href="warframe.html#access" aria-label="See how I designed access and support in the Warframe Market Bot dashboard"><img src="assets/wf-admin.png" alt="The original dark bronze WFMBot dashboard showing roles and direct message availability for four demo accounts." width="1680" height="1074" loading="lazy"></a>
+      <a href="warframe.html#access" aria-label="See how I designed access and support in the Warframe Market Bot dashboard"><img src="assets/wf-admin.png?v=ledger3" alt="The original dark bronze WFMBot dashboard showing roles and direct message availability for four demo accounts." width="1680" height="1074" loading="lazy"></a>
       <figcaption>My admin dashboard with example accounts. I could add a user without restarting the bot.</figcaption>
     </figure>
   </article>
@@ -336,26 +336,30 @@
   </details>
 </dialog>
 <dialog class="film" id="warframe-film" aria-labelledby="warframe-film-title">
-  <div class="film-head"><h2 id="warframe-film-title">Warframe Market Bot <span>/ From chat to Discord</span></h2><button type="button" autofocus aria-label="Close Warframe demo">×</button></div>
-  <video controls playsinline preload="none" width="1600" height="900" aria-label="Setting up a Riven filter and reading four Discord alerts" src="assets/warframe.mp4"></video>
+  <div class="film-head"><h2 id="warframe-film-title">Warframe <span>Market Bot</span></h2><button type="button" autofocus aria-label="Close Warframe demo">×</button></div>
+  <video controls playsinline preload="none" width="1600" height="900" aria-label="Setting up a Riven filter and reading four Discord alerts" src="assets/warframe.mp4?v=ledger3">
+    <track kind="captions" src="assets/warframe.vtt?v=ledger3" srclang="en" label="English">
+  </video>
+  <p class="chapter-note"></p>
   <div class="chapters" role="group" aria-label="Warframe demo chapters">
-    <button type="button" data-time="0">Dashboard</button>
-    <button type="button" data-time="4">Alerts</button>
-    <button type="button" data-time="8">Weapon</button>
-    <button type="button" data-time="14">Stats</button>
-    <button type="button" data-time="20">Save filter</button>
-    <button type="button" data-time="25">Grakata</button>
-    <button type="button" data-time="33">Vintage</button>
-    <button type="button" data-time="41">More alerts</button>
+    <button type="button" data-time="0" data-note="I’ll set up a trade alert in my offline copy of the bot.">Dashboard</button>
+    <button type="button" data-time="4" data-note="I turn on trade chat and a separate alert for rare, older stats.">Alerts</button>
+    <button type="button" data-time="8" data-note="I’m looking for a Riven for one rifle, the Grakata.">Weapon</button>
+    <button type="button" data-time="14" data-note="I want multishot (MS) and critical damage (CD), with zero rerolls.">Stats</button>
+    <button type="button" data-time="20" data-note="I save the filter for trade chat only. It skips market listings.">Save filter</button>
+    <button type="button" data-time="25" data-note="This older Grakata alert matches all three conditions. Its original filter was “all”.">Grakata</button>
+    <button type="button" data-time="33" data-note="Of three linked items, only the Boar had a penalty it could no longer roll.">Vintage</button>
+    <button type="button" data-time="41" data-note="The bot found the Burston in Chinese trade chat and the Cyngas in Q&amp;A.">More alerts</button>
   </div>
-  <details><summary>Read the walkthrough · Silent replay</summary>
+  <details><summary>Read the walkthrough</summary>
+    <p>Soft instrumental music plays under the clicks and typing. A two-note chime marks each of the four archived Discord messages.</p>
     <p>In my original dashboard, I open Alert settings on an example account and enable trade chat and Vintage alerts. I name a new rifle filter “Unrolled Grakata” and set maximum rerolls to zero. I enter MS for multishot and CD for critical damage in separate groups so both must match. I turn off market listings for this filter and save it.</p>
     <p>The next four shots show real Discord alerts from October 2026. I hid player names and cropped out contact commands. The dashboard demo runs offline and sends no messages.</p>
     <p>The Grakata has +116.9% multishot, +137.0% critical damage and zero rerolls. It meets the new conditions, though the original alert used the broader “all” filter.</p>
     <p>In a post with three linked items, the separate Vintage alert singled out a Boar with −99.6% projectile speed, a penalty the weapon could no longer roll. The last two alerts show an unrolled Burston in Chinese trade chat and a Cyngas in the Chinese Q&amp;A channel.</p>
   </details>
 </dialog>
-<script src="films.js?v=20445e95" defer></script>
+<script src="films.js?v=ledger3" defer></script>
 <script type="module" src="terrain.js?v=ledger2"></script>
 <script src="contact.js" defer></script>
 <script src="tour.js?v=ledger2" defer></script>

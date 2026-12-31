@@ -114,7 +114,55 @@
   .market-story .tech{font-size:14px}
   .market-story .tech li+li:before{margin-inline:6px}
 }
+/* The viewer follows the ledger's serif headings, brass focus and fine rules. */
+#warframe-film{
+  color-scheme:dark;--gold:#efbd66;--line:#494238;
+  color:#fff8e7;background:#171719;border:1px solid var(--line);border-radius:6px;
+  width:min(95vw,1180px,max(620px,calc((94dvh - 207px) * 1.77778)));
+}
+#warframe-film::backdrop{background:#101010e8}
+#warframe-film .film-head{background:#171719;padding:6px 10px 6px 22px;border-bottom:1px solid var(--line)}
+#warframe-film h2{font:normal clamp(20px,2vw,26px)/1.2 Georgia,serif;letter-spacing:-.02em}
+#warframe-film h2 span{display:inline;font:italic 1em Georgia,serif;color:var(--gold)}
+#warframe-film .film-head button{background:none;color:#d7d1c5;border-radius:2px}
+#warframe-film .film-head button:hover{background:#322e27;color:white}
+#warframe-film button,#warframe-film summary{-webkit-tap-highlight-color:#efbd6624}
+#warframe-film :focus-visible{outline-color:var(--gold);outline-offset:-3px}
+#warframe-film video{background:#111214}
+#warframe-film .chapter-note{
+  margin:0;padding:12px 20px;color:#f7f3e9;border-top:1px solid var(--line);
+  display:grid;align-items:center;font-size:16px;line-height:1.45;text-align:center;text-wrap:balance;
+}
+#warframe-film .chapters{
+  display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:0;
+  padding:0;margin:0 18px;border-bottom:1px solid var(--line);
+}
+#warframe-film .chapters button{
+  color:#cdc5b6;background:transparent;border:0;border-radius:0;
+  border-top:2px solid var(--line);padding:8px 1px;font-weight:500;
+}
+#warframe-film .chapters button:hover{color:#fff8e7;background:#282623}
+#warframe-film .chapters button[aria-current]{
+  color:var(--gold);border-top-color:var(--gold);text-decoration:none;
+  background:#28241f;font-weight:700;
+}
+#warframe-film details{color:#e2ddcf}
+#warframe-film details summary{color:var(--gold)}
+#warframe-film details summary:hover{color:#fff8e7}
+@media(max-width:800px),(max-height:670px){
+  #warframe-film .chapter-note{min-height:4.2em;font-size:15px;padding:9px 14px}
+  #warframe-film .chapters{grid-template-columns:repeat(4,minmax(0,1fr));margin-inline:10px}
+  #warframe-film .film-head{padding:2px 6px 2px 14px}
+}
+@media(max-width:440px){
+  #warframe-film .chapter-note{min-height:5.6em}
+  #warframe-film .chapters button{font-size:13px}
+}
+@media(max-height:500px) and (orientation:landscape){
+  #warframe-film{width:min(95vw,calc((94dvh - 51px) * 1.77778))}
+}
 @media(forced-colors:active){
+  #warframe-film .chapters button[aria-current]{text-decoration:underline}
   .example-picker button[aria-pressed=true]{border-color:Highlight}
   .dispatch{border:1px solid CanvasText}
 }

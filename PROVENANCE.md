@@ -71,15 +71,17 @@ The [directory](projects.html) covers the account’s 32 repositories at the tim
 
 The [Warframe Market Bot story](warframe.html) draws on Git history from April 2025 through July 2026, September project conversations and validation reports, the user guide and October builds. Early Wireshark research and ticket support are personal recollections. The hosting account and private source stay private.
 
-- The [administrator](assets/wf-admin.png) and [personal settings](assets/wf-filters.png) screenshots use the original dashboard layouts, rendered offline with example values. They show no production data.
+- The [administrator](assets/wf-admin.png?v=ledger3) and [personal settings](assets/wf-filters.png?v=ledger3) screenshots use the original dashboard layouts, rendered offline with example values and higher contrast for the demo. They show no production data.
 - The four interactive alerts reproduce selected fields from October 25–26, 2026 Discord screenshots in HTML. They omit player names, direct contact commands and unrelated content. The examples are static.
 - The two test runs cover different windows. The expanded test decoded 713 of 713 Riven links. That result does not establish a long-term decode rate or uptime.
 
 ## Portfolio films
 
-The play icon uses original contour lines based on the terrain motif. The waveform below the introduction link summarizes its published soundtrack in 42 equal intervals. The silent project replays use the same play icon without a waveform.
+The play icon uses original contour lines based on the terrain motif. The waveform below the introduction link summarizes its published soundtrack in 42 equal intervals. The project replays use the same play icon without a waveform.
 
-The [48-second Warframe demo](assets/warframe.mp4) shows my original dashboard templates running offline with an example account. I captured the filter form as I filled it out and saved the settings in memory. The second half shows excerpts from four actual Discord screenshots with player names masked and direct contact commands cropped out. The Grakata meets the sample conditions, but the original message came from the “all” filter. The Boar came from the separate Vintage alert. The replay sent no messages.
+The [48-second Warframe demo](assets/warframe.mp4?v=ledger3) shows my original dashboard templates running offline with an example account. The replay uses captured form states, an animated pointer, and higher contrast for readability. Settings were saved in memory. The second half shows excerpts from four actual Discord screenshots with player names masked and direct contact commands cropped out. The Grakata meets the sample conditions, but the original message came from the “all” filter. The Boar came from the separate Vintage alert. The replay sent no messages.
+
+Sound generated the original instrumental score, clicks, keystrokes and notification chime for the edit. The chime marks each archived screenshot. The [English captions](assets/warframe.vtt?v=ledger3) describe the sound cues and the matching filter conditions.
 
 The [96-second introduction](assets/intro.mp4?v=20445e95) combines original animation, the Job Runner dashboard, the SkyFlip trade replay described below, the AMIGA team’s field photograph and Kestrel benchmark results from my NREL report. The opening and closing use my own recording. A local AI speech model generated the rest of the narration from my voice sample. The film includes [English captions](assets/intro.vtt?v=20445e95), seven chapter controls and a transcript.
 
