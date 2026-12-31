@@ -7,21 +7,50 @@ export const peaks = [
   {name: 'MPI', u: .07, v: .79, rise: 62, width: .26}
 ];
 
-export function makeTerrain(ctx, resolution = 44) {
+export function makeTerrain(ctx, counts, palette, resolution = 54) {
   const n = resolution;
   const stride = n + 1;
   const grid = [];
   const {sin, cos, exp, hypot} = Math;
+  // A doubling moves one step along the key. Motion never changes a peak's heat.
+  const levels = counts.map(count => 1 + Math.log2(count));
+  const stops = palette.heat.map(hex => [1,3,5].map(i => parseInt(hex.slice(i,i+2),16)));
+  function color(u, v) {
+    const level = Math.max(...peaks.map((p,i) => levels[i] *
+      exp(-((u-p.u)**2 + (v-p.v)**2)/(2*p.width*p.width))));
+    const low = Math.min(Math.floor(level), stops.length-2);
+    return 'rgb(' + stops[low].map((c,i) => Math.round(c+(stops[low+1][i]-c)*(level-low))).join(',') + ')';
+  }
+  const colors = Array.from({length:n}, (_,i) =>
+    Array.from({length:stride}, (_,j) => color(2*j/n-1, (2*i+1)/n-1)));
   function sample(u,v) {
     const weights = peaks.map(p => exp(-((u-p.u)**2 + (v-p.v)**2)/(2*p.width*p.width)));
-    return { u, v, weights, base: weights.reduce((z,w,i) => z + peaks[i].rise*w,0),
+    return { u, v, weights, nearest:weights.indexOf(Math.max(...weights)),
+      base: weights.reduce((z,w,i) => z + peaks[i].rise*w,0),
       falloff: (1-u*u)*(1-v*v), x:0, y:0 };
   }
   for(let i=0;i<=n;i++){
     for(let j=0;j<=n;j++) grid.push(sample(2*j/n-1, 2*i/n-1));
   }
   const pins = peaks.map(p => sample(p.u,p.v));
-  return (t, yaw, pitch, emphasis, pointer) => {
+  // Resolve clicks against the projected grid, including the moving front ridges.
+  function hit(x,y) {
+    const pin = pins.findIndex(p => hypot(x-p.x,y-p.y) < 12);
+    if (pin !== -1) return pin;
+    for(let i=n-1;i>=0;i--) for(let j=0;j<n;j++){
+      const k=i*stride+j;
+      if(x<grid[k].x || x>grid[k+stride+1].x)continue;
+      const cell=[grid[k],grid[k+1],grid[k+stride+1],grid[k+stride]];
+      let inside=false;
+      for(let a=0,b=3;a<4;b=a++){
+        const p=cell[a],q=cell[b];
+        if((p.y>y)!==(q.y>y) && x<(q.x-p.x)*(y-p.y)/(q.y-p.y)+p.x)inside=!inside;
+      }
+      if(inside)return cell[0].nearest;
+    }
+    return -1;
+  }
+  function draw(t, yaw, pitch, emphasis, pointer) {
     const a = .46 + yaw, c = cos(a), s = sin(a);
     // The camera tilts around the center, retaining a stable horizontal scale.
     const stretch = .448 + pitch;
@@ -44,15 +73,14 @@ export function makeTerrain(ctx, resolution = 44) {
     ctx.save();
     ctx.lineJoin = 'round';
     ctx.lineWidth = .69;
-    ctx.strokeStyle = '#117965';
-    const fill = ctx.createLinearGradient(0,22,0,368);
-    fill.addColorStop(0,'#a5f6dc');
-    fill.addColorStop(.54,'#c3f9e7');
-    fill.addColorStop(1,'#e1fbf2');
-    ctx.fillStyle = fill;
+    ctx.strokeStyle = palette.grid;
     // Back-to-front ribbons hide the wireframe behind each crest.
     for(let i=0;i<n;i++){
       const start = i*stride;
+      const mid = (grid[start].x + grid[start+stride].x) / 2;
+      const fill = ctx.createLinearGradient(mid,0,mid+440*c,0);
+      colors[i].forEach((color,j)=>fill.addColorStop(j/n,color));
+      ctx.fillStyle = fill;
       ctx.beginPath();
       for(let j=start;j<start+stride;j++)ctx.lineTo(grid[j].x,grid[j].y);
       for(let j=start+2*stride-1;j>=start+stride;j--)ctx.lineTo(grid[j].x,grid[j].y);
@@ -70,5 +98,6 @@ export function makeTerrain(ctx, resolution = 44) {
     }
     ctx.restore();
     return pins;
-  };
+  }
+  return {draw, hit};
 }

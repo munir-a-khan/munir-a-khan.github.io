@@ -1,32 +1,84 @@
-import {peaks, makeTerrain} from './topography.js';
+import {peaks, makeTerrain} from './topography.js?v=field1';
+import {projectsFor, initBreakdown} from './project-mix.js?v=field1';
 
 const map = document.querySelector('.project-map');
 const surface = map.querySelector('.height-field');
 const canvas = surface.querySelector('canvas');
 const ctx = canvas.getContext('2d');
-const draw = makeTerrain(ctx);
+const cohorts = peaks.map(p => projectsFor(p.name));
+const tokens = getComputedStyle(map);
+const token = name => tokens.getPropertyValue('--' + name).trim();
+const palette = {heat: [0,1,2,4,8].map(n => token('heat-'+n)), grid: token('mesh')};
+const {draw, hit} = makeTerrain(ctx, cohorts.map(c => c.length), palette);
 const controls = surface.querySelector('.peaks');
 const pause = surface.querySelector('.motion');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 const caption = map.querySelector('.peak-notes');
-const projects = [
-  ['Reliable Job Runner saves one result even after a worker crashes.', [
-    ['Job Runner','reliable-job-runner'],['Rental Yield Scanner','rental-yield-scanner'],['AION 2','aion-progress'],
-    ['NR Chalices','nr-chalices'],['rivenforge','riven-title'],['NREL','nrel']]],
-  ['SkyFlip checks pending orders against its SQLite ledger before spending again.', [
-    ['SkyFlip','skyflip'],['Order recovery','skyflip.html']]],
-  ['AMIGA brings camera and GPS data into the farm robot’s controls.', [
-    ['AMIGA','amiga-title'], ['DocShots','docshots'],['rivenforge','riven-title'],['Job Search','https://github.com/munir-a-khan/job-search-command-center']]],
-  ['DocShots kept 347 screenshots grouped across 248 entries.', [
-    ['DocShots','docshots'],['Paste queue','assets/docshots-queue.png']]],
-  ['At NREL, I measured how long it took groups of processors to share data.', [
-    ['Kestrel','nrel'],['MPI results','nrel-mpi'],['CPU scaling','nrel-cpu'],['PeleC','nrel-pelec']]]
-];
 const points = [];
+const panel = document.getElementById('project-mix');
+const openButton = map.querySelector('.show-mix');
+const allCaption = document.createElement('div');
+allCaption.textContent = 'All ' + projectsFor('').length + ' projects across the map';
+allCaption.hidden = true;
+caption.append(allCaption);
+function switchPeak(tech) {
+  const index = peaks.findIndex(peak => peak.name === tech);
+  if (index >= 0) select(index, false);
+  else {
+    points.forEach(btn => btn.setAttribute('aria-pressed', 'false'));
+    panels[selected].hidden = true;
+    allCaption.hidden = false;
+  }
+}
+const show = initBreakdown(peaks, switchPeak, closeBreakdown);
+
+// A link to the breakdown can start with any technology, or the entire set.
+function openFromLink() {
+  if (location.hash !== '#project-mix') return;
+  const requested = new URLSearchParams(location.search).get('tech');
+  const tech = peaks.find(p => p.name === requested)?.name || '';
+  switchPeak(tech);
+  show(tech);
+  openButton.setAttribute('aria-expanded','true');
+  openButton.querySelector('span').textContent = 'Hide breakdown';
+  panel.scrollIntoView({behavior:'instant'});
+}
+
+function closeBreakdown() {
+  panel.hidden = true;
+  if (location.hash === '#project-mix') {
+    const url = new URL(location.href);
+    url.searchParams.delete('by');
+    url.searchParams.delete('tech');
+    url.hash = '';
+    history.replaceState(history.state, '', url);
+  }
+  openButton.setAttribute('aria-expanded','false');
+  openButton.querySelector('span').textContent = 'View breakdown';
+  select(selected, false);
+  points[selected].focus();
+}
+function explore(index) {
+  clearTimeout(hoverTimer);
+  select(index, false);
+  show(peaks[index].name);
+  openButton.setAttribute('aria-expanded','true');
+  openButton.querySelector('span').textContent = 'Hide breakdown';
+  // Keep the map in reach while bringing the chart into the viewport.
+  if (panel.querySelector('.chart-body').getBoundingClientRect().bottom > innerHeight - 20) {
+    const peek = innerWidth <= 780 ? 0 : Math.max(0, Math.min(surface.clientHeight + 70, innerHeight - 480));
+    window.scrollBy({top:panel.getBoundingClientRect().top - peek - 12,behavior:'instant'});
+  }
+}
+openButton.addEventListener('click', () => panel.hidden ? explore(selected) : closeBreakdown());
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !panel.hidden && !document.querySelector('dialog[open]') &&
+      (panel.contains(document.activeElement) || map.contains(document.activeElement) || document.activeElement===document.body)) closeBreakdown();
+});
 const panels = [];
 const lift = peaks.map((_,i)=>Number(i===0));
 // Keep the targets steady as the surface moves. Only the leader lines and dots move.
-const anchors = draw(0,0,0,[1,.65,.65,.65,.65]).map(({x,y})=>({x,y:y-8}));
+const anchors = draw(0,0,0,[1,.65,.65,.65,.65]).map(({x,y})=>({x,y:y-8,leader:0}));
 let selected = 0;
 let pinned = false;
 let hoverTimer;
@@ -45,50 +97,59 @@ let height = 0;
 let scale = 1;
 const W = 620, H = 400;
 
-function select(i){
-  if(selected===i) return;
+function select(i, update = true){
+  if (selected === i && points[i].getAttribute('aria-pressed') === 'true') return;
+  allCaption.hidden = true;
   selected = i;
   points.forEach((el,j)=>{
     el.setAttribute('aria-pressed',String(i===j));
     el.tabIndex=i===j?0:-1;
     panels[j].hidden = i!==j;
   });
+  if (update && !panel.hidden) show(peaks[i].name);
   schedule();
 }
 for(const [i,peak] of peaks.entries()){
-  const [fact,links] = projects[i];
-  const panel = document.createElement('div');
-  panel.className='evidence';
-  panel.hidden = i!==0;
-  panel.id='work-for-'+i;
-  const line = document.createElement('p');
-  const type = document.createElement('strong');
-  type.textContent=peak.name;
-  line.append(type,' ',fact);
-  const list = document.createElement('div');
-  list.className='evidence-links';
-  for(const [title,target] of links){
-    const a=document.createElement('a');
-    a.textContent=title;
-    a.href=target.includes('.') ? target : '#'+target;
-    list.append(a);
+  const work = cohorts[i];
+  const preview = document.createElement('div');
+  preview.className='evidence';
+  preview.hidden = i!==0;
+  preview.id='work-for-'+i;
+  const label = document.createElement('strong');
+  label.textContent=peak.name;
+  const example=document.createElement('a');
+  example.textContent=work[0].name;
+  example.href=work[0].url;
+  const count = work.length + (work.length===1?' project':' projects');
+  preview.append(label, ' in ' + count, document.createElement('br'), example);
+  if(work.length > 1) preview.append(' and ' + (work.length - 1) + ' more');
+  const resources = {
+    'Node.js': [['Paste queue', 'assets/docshots-queue.png']],
+    MPI: [['MPI results','#nrel-mpi'],['CPU scaling','#nrel-cpu'],['PeleC','#nrel-pelec']]
+  };
+  for (const [text, url] of resources[peak.name] || []) {
+    const a = document.createElement('a');
+    a.textContent = text;
+    a.href = url;
+    preview.append(' ', a);
   }
-  panel.append(line,list);
-  caption.append(panel);
-  panels.push(panel);
+  caption.append(preview);
+  panels.push(preview);
 
   const button = document.createElement('button');
   button.type='button';
   button.className='peak';
   const name=document.createElement('span');
   name.textContent=peak.name;
+  name.dataset.count=work.length;
+  button.setAttribute('aria-label',peak.name+', '+count+'. Explore breakdown');
   button.append(name);
   button.setAttribute('aria-pressed',String(i===0));
   button.tabIndex=i===0?0:-1;
-  button.setAttribute('aria-controls',panel.id);
-  button.addEventListener('click',()=>{pinned=true;select(i)});
+  button.setAttribute('aria-controls',preview.id+' '+panel.id);
+  button.addEventListener('click',()=>{pinned=true;explore(i)});
   button.addEventListener('pointerenter',e=>{
-    if(e.pointerType!=='mouse'||pinned||map.contains(document.activeElement))return;
+    if(!panel.hidden||e.pointerType!=='mouse'||pinned||map.contains(document.activeElement))return;
     clearTimeout(hoverTimer);
     hoverTimer=setTimeout(()=>select(i),140);
   });
@@ -112,7 +173,7 @@ function paint(t){
   ctx.setTransform(scale,0,0,scale,0,0);
   ctx.clearRect(0,0,W,H);
   ctx.lineWidth=1;
-  ctx.strokeStyle='#5f9c8d';
+  ctx.strokeStyle=palette.grid;
   for(const [x,y] of [[50,77],[506,61],[110,334],[539,320]]){
     ctx.beginPath();ctx.moveTo(x-5,y);ctx.lineTo(x+5,y);ctx.moveTo(x,y-5);ctx.lineTo(x,y+5);ctx.stroke();
   }
@@ -122,10 +183,10 @@ function paint(t){
     const a=anchors[i];
     const dx=(pin.x-a.x)*width/W, dy=(pin.y-a.y)*height/H;
     points[i].style.setProperty('--pin','translate('+dx.toFixed(2)+'px,'+dy.toFixed(2)+'px)');
-    ctx.strokeStyle='#377868';
-    ctx.lineWidth=1.1;
+    ctx.strokeStyle=palette.grid;
+    ctx.lineWidth=W/width;
     ctx.beginPath();
-    ctx.moveTo(a.x,a.y-23);
+    ctx.moveTo(a.x,a.y-a.leader);
     ctx.lineTo(pin.x,pin.y);
     ctx.stroke();
   }
@@ -161,6 +222,10 @@ function resize(){
     points[i].style.left=(a.x/W*100)+'%';
     points[i].style.top=((a.y+22)/H*100)+'%';
   });
+  anchors.forEach((a,i)=>{
+    const label = points[i].firstElementChild.getBoundingClientRect();
+    a.leader = a.y+22 - (label.bottom-rect.top-2)*H/height;
+  });
   paint(elapsed);
 }
 function updateMotion(enabled){
@@ -173,7 +238,17 @@ function updateMotion(enabled){
 }
 pause.addEventListener('click',()=>updateMotion(!playing));
 reduce.addEventListener('change',e=>updateMotion(!e.matches));
+canvas.addEventListener('click', e => {
+  const i = hit(e.offsetX*W/width, e.offsetY*H/height-22);
+  if(i < 0) return;
+  points[i].focus({preventScroll:true});
+  explore(i);
+});
 surface.addEventListener('pointermove',e=>{
+  if(e.target === canvas) {
+    const i = hit(e.offsetX*W/width, e.offsetY*H/height-22);
+    canvas.style.cursor = i<0 ? 'default' : 'pointer';
+  }
   if(!playing)return;
   const r=surface.getBoundingClientRect();
   pointer.x=(e.clientX-r.left)*W/r.width;
@@ -201,3 +276,5 @@ new ResizeObserver(resize).observe(surface);
 updateMotion(playing);
 map.classList.add('ready');
 resize();
+window.addEventListener('hashchange', openFromLink);
+openFromLink();

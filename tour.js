@@ -3,7 +3,7 @@ const gallery = document.querySelector('.tour');
 const views = [...gallery.querySelectorAll('.screens a')];
 const openImage = gallery.querySelector('.screen');
 const preview = openImage.querySelector('img');
-const caption = gallery.querySelector('figcaption');
+const caption = gallery.querySelector('figcaption span');
 let requested = 0;
 
 async function selectView(link) {
